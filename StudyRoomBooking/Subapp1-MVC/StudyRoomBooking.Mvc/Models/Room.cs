@@ -25,7 +25,7 @@ public class Room
     )]
 
     [Required]
-    public int? Capacity { get; set; } 
+    public int? Capacity { get; set; }
 
     // Building name must be between 2 and 50 characters
     [StringLength(
@@ -49,9 +49,12 @@ public class Room
     ErrorMessage = "Romtype må ha mellom 2 og 50 tegn")]
     public string RoomType { get; set; } = string.Empty;
 
-    public string Available { get; set;} = string.Empty;
+    public string Available { get; set; } = string.Empty;
 
 
     // Navigation property for bookings associated with the room
     public ICollection<RoomBooking> Bookings { get; set; } = new List<RoomBooking>();
+
+    // Users who have marked this room as a favorite.
+    public ICollection<FavoriteRoom> FavoritedBy { get; set; } = new List<FavoriteRoom>();
 }

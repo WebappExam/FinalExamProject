@@ -19,7 +19,7 @@ public class RoomBookingRepository : IRoomBookingRepository
     }
 
     //Henter en booking basert på booking-Id
-    public async Task<RoomBooking?> GetRoomBookingAsync (int bookingId)
+    public async Task<RoomBooking?> GetRoomBookingAsync(int bookingId)
     {
         return await _db.RoomBooking.FindAsync(bookingId);
     }
@@ -29,21 +29,21 @@ public class RoomBookingRepository : IRoomBookingRepository
     {
         _db.RoomBooking.Remove(booking);
         await _db.SaveChangesAsync();
-    
+
     }
 
     //Henter brukers bookinger med informasjon om rommet
     public async Task<IEnumerable<RoomBooking>> GetByOrganizerIdAsync(
         string organizerId)
-    { 
+    {
         return await _db.RoomBooking
     .AsNoTracking()
     .Where(booking => booking.OrganizerId == organizerId)
     .Include(booking => booking.Room)
     .OrderBy(booking => booking.StartTime)
-    .ToListAsync ();
+    .ToListAsync();
 
-}
+    }
     // Retrieve all bookings
     public async Task<List<RoomBooking>> GetAllAsync()
     {
@@ -102,8 +102,8 @@ public class RoomBookingRepository : IRoomBookingRepository
     }
 
     public async Task<List<int>> GetOccupiedRoomIdAsync(
-        int locationId, 
-        DateTime startTime, 
+        int locationId,
+        DateTime startTime,
         DateTime endTime)
     {
 
@@ -111,7 +111,7 @@ public class RoomBookingRepository : IRoomBookingRepository
 
         .Where(booking =>
         booking.Room.LocationId == locationId &&
-        booking.StartTime <endTime &&
+        booking.StartTime < endTime &&
         booking.EndTime > startTime)
         .Select(booking => booking.RoomId)
         .Distinct()

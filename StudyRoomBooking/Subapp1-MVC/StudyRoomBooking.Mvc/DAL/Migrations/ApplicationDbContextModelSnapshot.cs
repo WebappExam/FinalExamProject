@@ -190,9 +190,6 @@ namespace StudyRoomBooking.Mvc.Data.Migrations
                         .HasMaxLength(256)
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("NumberOfParticipants")
-                        .HasColumnType("INTEGER");
-
                     b.Property<string>("PasswordHash")
                         .HasColumnType("TEXT");
 
@@ -234,9 +231,6 @@ namespace StudyRoomBooking.Mvc.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("BookingParticipants")
-                        .HasColumnType("INTEGER");
-
                     b.Property<int>("RoomBookingId")
                         .HasColumnType("INTEGER");
 
@@ -250,7 +244,22 @@ namespace StudyRoomBooking.Mvc.Data.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("BookingParticipant");
+                    b.ToTable("RoomBookingParticipants");
+                });
+
+            modelBuilder.Entity("StudyRoomBooking.Mvc.Models.FavoriteRoom", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("RoomId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("UserId", "RoomId");
+
+                    b.HasIndex("RoomId");
+
+                    b.ToTable("FavoriteRooms");
                 });
 
             modelBuilder.Entity("StudyRoomBooking.Mvc.Models.Location", b =>
@@ -416,6 +425,25 @@ namespace StudyRoomBooking.Mvc.Data.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("StudyRoomBooking.Mvc.Models.FavoriteRoom", b =>
+                {
+                    b.HasOne("StudyRoomBooking.Mvc.Models.Room", "Room")
+                        .WithMany("FavoritedBy")
+                        .HasForeignKey("RoomId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("StudyRoomBooking.Mvc.Models.ApplicationUser", "User")
+                        .WithMany("FavoriteRooms")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Room");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("StudyRoomBooking.Mvc.Models.Room", b =>
                 {
                     b.HasOne("StudyRoomBooking.Mvc.Models.Location", "Location")
@@ -448,6 +476,8 @@ namespace StudyRoomBooking.Mvc.Data.Migrations
 
             modelBuilder.Entity("StudyRoomBooking.Mvc.Models.ApplicationUser", b =>
                 {
+                    b.Navigation("FavoriteRooms");
+
                     b.Navigation("JoinedBookings");
 
                     b.Navigation("OrganizedBookings");
@@ -461,6 +491,8 @@ namespace StudyRoomBooking.Mvc.Data.Migrations
             modelBuilder.Entity("StudyRoomBooking.Mvc.Models.Room", b =>
                 {
                     b.Navigation("Bookings");
+
+                    b.Navigation("FavoritedBy");
                 });
 
             modelBuilder.Entity("StudyRoomBooking.Mvc.Models.RoomBooking", b =>
