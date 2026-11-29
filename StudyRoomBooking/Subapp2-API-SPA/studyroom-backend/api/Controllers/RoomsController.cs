@@ -21,6 +21,7 @@ public async Task<ActionResult<RoomDto>> GetRoom(int roomId)
         var room = await roomRepository.GetRoomById(roomId);
        if (room is null)
        {
+           logger.LogWarning("Room {RoomId} was not found", roomId);
            return Problem(
                title: "Room not found",
                detail: $"Room with ID {roomId} does not exist.",
@@ -35,6 +36,7 @@ public async Task<ActionResult<RoomDto>> GetRoom(int roomId)
     {
         if (await locationRepository.GetByIdAsync(request.LocationId) is null)
         {
+            logger.LogWarning("Room creation rejected because location {LocationId} was not found", request.LocationId);
             return BadRequest(new ValidationProblemDetails(
                 new Dictionary<string, string[]>
                 {
@@ -56,9 +58,7 @@ public async Task<ActionResult<RoomDto>> GetRoom(int roomId)
             RoomType = request.RoomType,
             Available = request.Available
         };
-
         await roomRepository.Create(room);
-        logger.LogInformation("Created room {RoomId}", room.RoomId);
 
         return CreatedAtAction(
             nameof(GetRoom),
@@ -72,6 +72,7 @@ public async Task<ActionResult<RoomDto>> GetRoom(int roomId)
         var room = await roomRepository.GetRoomById(roomId);
         if (room is null)
         {
+            logger.LogWarning("Room update rejected because room {RoomId} was not found", roomId);
             return Problem(
                 title: "Room not found",
                 detail: $"Room with ID {roomId} does not exist.",
@@ -80,6 +81,7 @@ public async Task<ActionResult<RoomDto>> GetRoom(int roomId)
 
         if (await locationRepository.GetByIdAsync(request.LocationId) is null)
         {
+            logger.LogWarning("Room update rejected because location {LocationId} was not found", request.LocationId);
             return BadRequest(new ValidationProblemDetails(
                 new Dictionary<string, string[]>
                 {
@@ -98,9 +100,7 @@ public async Task<ActionResult<RoomDto>> GetRoom(int roomId)
         room.LocationId = request.LocationId;
         room.RoomType = request.RoomType;
         room.Available = request.Available;
-
         await roomRepository.Update(room);
-        logger.LogInformation("Updated room {RoomId}", roomId);
 
         return NoContent();
     }
@@ -111,6 +111,7 @@ public async Task<ActionResult<RoomDto>> GetRoom(int roomId)
         var room = await roomRepository.GetRoomById(roomId);
         if (room is null)
         {
+            logger.LogWarning("Room deletion rejected because room {RoomId} was not found", roomId);
             return Problem(
                 title: "Room not found",
                 detail: $"Room with ID {roomId} does not exist.",
@@ -119,13 +120,12 @@ public async Task<ActionResult<RoomDto>> GetRoom(int roomId)
 
         if (!await roomRepository.Delete(roomId))
         {
+            logger.LogWarning("Room {RoomId} could not be deleted because it has bookings", roomId);
             return Problem(
                 title: "Room conflict",
                 detail: "A room with bookings cannot be deleted.",
                 statusCode: StatusCodes.Status409Conflict);
         }
-
-        logger.LogInformation("Deleted room {RoomId}", roomId);
         return NoContent();
     }
 
