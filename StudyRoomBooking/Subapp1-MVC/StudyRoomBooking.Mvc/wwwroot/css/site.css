@@ -10,6 +10,10 @@ body {
   font-family: 'Segoe UI', Arial, sans-serif;
   font-size: 16px;
   line-height: 1.6;
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 main {
@@ -396,4 +400,13 @@ main h1:has(+ .row #account) {
 
 #account p {
   margin-bottom: 0.75rem;
+}
+
+.site-content {
+  flex: 1;
+}
+
+body > header,
+body > .bottom-footer {
+  flex-shrink: 0;
 }
