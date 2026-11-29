@@ -11,20 +11,20 @@ public class RoomBookingRepository : IRoomBookingRepository
         _db = db;
     }
 
-    //Lagrer ny booking
+    //Saves a new booking
     public async Task Create(RoomBooking booking)
     {
         _db.RoomBooking.Add(booking);
         await _db.SaveChangesAsync();
     }
 
-    //Henter en booking basert på booking-Id
+    //Retrieves a booking by its ID
     public async Task<RoomBooking?> GetRoomBookingAsync (int bookingId)
     {
         return await _db.RoomBooking.FindAsync(bookingId);
     }
 
-    //Slett en booking fra database
+    //Deletes a booking from the database
     public async Task DeleteAsync(RoomBooking booking)
     {
         _db.RoomBooking.Remove(booking);
@@ -32,7 +32,7 @@ public class RoomBookingRepository : IRoomBookingRepository
     
     }
 
-    //Henter brukers bookinger med informasjon om rommet
+    //Retrieves a user's bookings with room details
     public async Task<IEnumerable<RoomBooking>> GetByOrganizerIdAsync(
         string organizerId)
     { 

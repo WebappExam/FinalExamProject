@@ -7,13 +7,13 @@ import * as RoomService from '../RoomService';
 import * as BookingService from '../bookings/BookingService';
 
 
-//mottar felles romlisten fra APP
+//Displays the shared room list
 const RoomListPage = () => {
 
-  // Lagrer hvilken lokasjon brukeren ønsker å se rom fra.
+  // Stores the location selected by the user.
   const [locationId, setLocationId] = useState('');
 
-  // Henter lokasjonene til nedtrekkslisten.
+  // Fetches locations for the dropdown menu.
   const {
     data: locations = [],
     isLoading: locationsLoading,
@@ -23,7 +23,7 @@ const RoomListPage = () => {
     queryFn: LocationService.fetchLocations
   });
 
-  // Henter rommene som tilhører valgt lokasjon.
+  // Fetches rooms belonging to the selected location.
   const {
     data: locationWithRooms,
     isLoading: roomsLoading,
@@ -35,10 +35,10 @@ const RoomListPage = () => {
     enabled: !!locationId
   });
 
-  // Henter romlisten fra valgt lokasjon.
+  // Gets the room list for the selected location.
   const apiRooms = locationWithRooms?.rooms ?? [];
 
-  // Henter bookingene for å kontrollere hvilke rom som er ledige.
+  // Fetches bookings to check room availability.
   const {
     data: bookings = [],
     isLoading: bookingsLoading,
@@ -48,14 +48,14 @@ const RoomListPage = () => {
     queryFn: BookingService.fetchBookings
   });
 
-  // Lagrer søketeksten og oppdaterer siden når teksten endres.
+  // Stores the search query as the user types.
   const [searchQuery, setSearchQuery] = useState('');
-  // Lagrer feilmeldingen dersom rommet ikke kan slettes.
+  // Stores an error message if room deletion fails.
   const [deleteError, setDeleteError] = useState('');
 
   const queryClient = useQueryClient();
 
-  // Oppdaterer romlisten etter vellykket sletting.
+  // Refreshes the room list after successful deletion.
   const deleteMutation = useMutation({
     mutationFn: RoomService.deleteRoom,
     onSuccess: () => {
@@ -63,24 +63,24 @@ const RoomListPage = () => {
     }
   });
 
-  // Lagrer obligatorisk minste kapasitet = 1
+  // Stores the minimum required capacity, initially set to one
   const [minCapacity, setMinCapacity] = useState('1');
-  // Lagrer byggnavnet brukeren ønsker å søke etter.
+  // Stores the building name used for filtering.
   const [building, setBuilding] = useState('');
 
-  // Lagrer ønsket tidsperiode og om bare ledige rom skal vises.
+  // Stores the selected time range and availability filter.
   const [startTime, setStartTime] = useState('');
   const [endTime, setEndTime] = useState('');
   const [onlyAvailable, setOnlyAvailable] = useState(false);
 
-  // Kapasitet er obligatorisk og må være et helt tall fra 1 til 1000.
+  // Capacity must be an integer between 1 and 1000.
   const isCapacityValid =
     minCapacity !== '' &&
     Number.isInteger(Number(minCapacity)) &&
     Number(minCapacity) >= 1 &&
     Number(minCapacity) <= 1000;
 
-  // Lagrer filtrene fra siste søk, slik at resultatet endres ved innsending.
+  // Stores the submitted filters used to update search results.
   const [appliedFilters, setAppliedFilters] = useState({
     searchQuery: '',
     building: '',
@@ -90,7 +90,7 @@ const RoomListPage = () => {
     onlyAvailable: false
   });
 
-  //Kontrollerer tidsperioden før søkeresultatet vises.
+  //Validates the time range before displaying search results.
   let timeError = '';
   if (onlyAvailable && (!startTime || !endTime)) {
     timeError = 'Velg både start- og sluttidspunkt for å søke etter ledige rom.';
@@ -104,7 +104,7 @@ const RoomListPage = () => {
     timeError = 'Sluttidspunkt må være etter starttidspunkt.';
   }
 
-  // Filtrerer på romnavn, bygg, kapasitet og eventuelt ledighet.
+  // Filters rooms by name, building, capacity and availability.
   const filteredRooms = apiRooms.filter(room => {
     const matchesFilters =
       room.roomName.toLowerCase().includes(
@@ -115,12 +115,12 @@ const RoomListPage = () => {
       ) &&
       room.capacity >= Number(appliedFilters.minCapacity);
 
-    // Vanlig søk viser også rom som har bookinger.
+    // Regular searches also include rooms with bookings.
     if (!appliedFilters.onlyAvailable) {
       return matchesFilters;
     }
 
-    // Kontrollerer om rommet er booket i den valgte perioden.
+    // Checks whether a room is booked during the selected period.
     const hasOverlap = bookings.some(booking =>
       Number(booking.roomId) === Number(room.roomId) &&
       new Date(appliedFilters.startTime) < new Date(booking.endTime) &&
@@ -129,7 +129,7 @@ const RoomListPage = () => {
     return matchesFilters && !hasOverlap;
   });
 
-  // Kontrollerer skjemaet og bruker filtrene når brukeren trykker Søk.
+  // Validates and applies filters when the user submits the search.
   const handleSearch = (event) => {
     event.preventDefault();
 
@@ -147,7 +147,7 @@ const RoomListPage = () => {
     });
   };
 
-  // Tilbakestiller søkefeltene til startverdiene.
+  // Resets search fields to their initial values.
   const resetFilters = () => {
     setSearchQuery('');
     setBuilding('');
@@ -157,7 +157,7 @@ const RoomListPage = () => {
     setEndTime('');
     setOnlyAvailable(false);
 
-    // Tilbakestiller også søkeresultatet.
+    // Also resets the search results.
     setAppliedFilters({
       searchQuery: '',
       building: '',
@@ -165,7 +165,7 @@ const RoomListPage = () => {
     });
   };
 
-  // Ber om bekreftelse og viser hvorfor sletting eventuelt avvises.
+  // Requests confirmation and displays deletion errors.
   const handleRoomDeleted = async (roomId) => {
     setDeleteError('');
 
@@ -202,8 +202,8 @@ const RoomListPage = () => {
         Søk etter romnavn, bygg og kapasitet, eller finn ledige rom i ønsket tidsrom.
       </p>
 
-      {/*---------------------Skjule oprett rom og administrer lokasjoner fra vanlig brukere --------------------------*/}
-      {/* Åpner opprettingssiden uten å laste hele appen på nytt. *
+      {/*---------------------Hide room creation and location management from regular users --------------------------*/}
+      {/* Opens the creation page without reloading the application. *
       <Link to="/roomcreate" className="btn btn-primary mb-3">
         Opprett nytt rom
       </Link>
@@ -213,7 +213,7 @@ const RoomListPage = () => {
       </Link>
       */}
 
-      {/* Bruker våre egne valideringsmeldinger ved innsending. */}
+      {/* Uses custom validation messages on form submission. */}
       <Form className="room-search-panel" onSubmit={handleSearch} noValidate>
         <div className="room-search-fields">
 
@@ -255,7 +255,7 @@ const RoomListPage = () => {
             />
           </Form.Group>
 
-          {/* Filtrer på bygg, tomt felt viser rom fra alle bygg.*/}
+          {/* Filters by building; an empty field includes all buildings.*/}
           <Form.Group className="mb-3" controlId="buildingSearch">
             <Form.Label>Bygg</Form.Label>
             <Form.Control
@@ -266,7 +266,7 @@ const RoomListPage = () => {
             />
           </Form.Group>
 
-          {/* Filtrerer på hvor mange personer rommet minst må ha plass til. */}
+          {/* Filters by the minimum required room capacity. */}
           <Form.Group className="mb-3" controlId="minCapacity">
             <Form.Label>Minste kapasitet (antall personer)</Form.Label>
             <Form.Control
@@ -280,7 +280,7 @@ const RoomListPage = () => {
             />
           </Form.Group>
 
-          {/* Velger starten på tidsperioden. */}
+          {/* Selects the start of the time range. */}
           <Form.Group className="mb-3" controlId="startTime">
             <Form.Label>Fra dato og klokkeslett</Form.Label>
             <Form.Control
@@ -290,7 +290,7 @@ const RoomListPage = () => {
             />
           </Form.Group>
 
-          {/* Velger slutten på tidsperioden. */}
+          {/* Selects the end of the time range. */}
           <Form.Group className="mb-3" controlId="endTime">
             <Form.Label>Til dato og klokkeslett</Form.Label>
             <Form.Control
@@ -302,7 +302,7 @@ const RoomListPage = () => {
 
         </div>
 
-        {/* Lagrer om søket skal begrenses til ledige rom. */}
+        {/* Stores whether the search should show available rooms only. */}
         <Form.Check
           type="checkbox"
           id="onlyAvailable"
@@ -341,38 +341,38 @@ const RoomListPage = () => {
         </div>
 
       </Form>
-      {/* Viser feilmelding når rommet ikke kan slettes. */}
+      {/* Displays an error when a room cannot be deleted. */}
       {deleteError && (
         <p className="text-danger fw-bold" role="alert">
           {deleteError}
         </p>
       )}
 
-      {/* Viser feilmelding ved tom eller ugyldig kapasitet. */}
+      {/* Displays an error for missing or invalid capacity. */}
       {!isCapacityValid && (
         <p className="text-danger fw-bold">
           Skriv inn et helt tall mellom 1 og 1000.
         </p>
       )}
 
-      {/* Viser melding mens rommene hentes fra API-et. */}
+      {/* Shows a loading message while fetching rooms. */}
       {roomsLoading && (
         <p>Laster rom …</p>
       )}
 
-      {/* Viser feilmelding dersom rommene ikke kan hentes. */}
+      {/* Displays an error if rooms cannot be fetched. */}
       {roomsError && (
         <p className="text-danger" role="alert">
           Kunne ikke hente rommene.
         </p>
       )}
 
-      {/* Viser melding mens bookingene hentes. */}
+      {/* Shows a loading message while fetching bookings. */}
       {appliedFilters.onlyAvailable && bookingsLoading && (
         <p>Kontrollerer ledige rom …</p>
       )}
 
-      {/* Viser feilmelding dersom ledighet ikke kan kontrolleres. */}
+      {/* Displays an error if availability cannot be checked. */}
       {appliedFilters.onlyAvailable && bookingsError && (
         <p className="text-danger" role="alert">
           Kunne ikke kontrollere hvilke rom som er ledige.
@@ -380,11 +380,11 @@ const RoomListPage = () => {
       )}
 
 
-      {/*Condition rendering med &&: Viser resultat når kapasitet er gyldig og det ikke er tidfeil*/}
+      {/*Conditional rendering: shows results when capacity and time inputs are valid*/}
       {locationId && !roomsLoading && !roomsError && isCapacityValid && !timeError &&
       (!appliedFilters.onlyAvailable || (!bookingsLoading && !bookingsError)) && (
         <>
-          {/*Condition rendering med ternary (? :): Viser enten ingen treff eller romtabell*/}
+          {/*Conditional rendering: displays either no results or the room table*/}
           {filteredRooms.length === 0 ? (
             <p>Søket ditt gir ingen treff</p>
           ) : (

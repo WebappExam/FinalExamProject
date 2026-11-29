@@ -7,13 +7,13 @@ public interface IRoomBookingRepository
     //create new booking
     Task Create(RoomBooking booking);
 
-    //Henter en booking basert på ID
+    //Retrieves a booking by ID
     Task<RoomBooking?> GetRoomBookingAsync (int bookingId);
 
-    //Sletter en booking fra databasen
+    //Deletes a booking from the database
     Task DeleteAsync(RoomBooking booking);
 
-    //Tar imot brukerId og returnerer en samling bookinger
+    //Returns bookings associated with the supplied user ID
     Task<IEnumerable<RoomBooking>> GetByOrganizerIdAsync(string organizerId);
      // Get all bookings
     Task<List<RoomBooking>> GetAllAsync();

@@ -5,14 +5,14 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import * as LocationService from './LocationService';
 
 const LocationUpdatePage = () => {
-  // Henter lokasjons-ID fra nettadressen.
+  // Reads the location ID from the URL.
   const { locationId } = useParams();
   const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
 
   const queryClient = useQueryClient();
 
-  // Henter valgt lokasjon fra API-et.
+  // Fetches the selected location from the API.
   const {
     data: location,
     isLoading,
@@ -26,7 +26,7 @@ const LocationUpdatePage = () => {
     })
   });
 
-  // Oppdaterer lokasjonen og markerer lagrede data for ny henting.
+  // Updates the location and invalidates the cached data.
   const updateMutation = useMutation({
     mutationFn: LocationService.updateLocation,
     onSuccess: () => {
@@ -34,7 +34,7 @@ const LocationUpdatePage = () => {
     }
   });
 
-  // Sender endringene videre og åpner oversikten etter lagring.
+  // Saves changes and opens the overview.
   const handleUpdate = async (updatedLocation) => {
     setSubmitting(true);
 

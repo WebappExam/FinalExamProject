@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Form, Button, Alert } from 'react-bootstrap';
 
-// Felles skjema for oppretting og redigering av rom.
-// Foreldresiden bestemmer hva som skjer ved lagring og avbryt.
+// Shared form for creating and editing rooms.
+// The parent component handles save and cancel actions.
 const RoomForm = ({
   onRoomChanged,
   onCancel,
@@ -27,7 +27,7 @@ const RoomForm = ({
 
   const isEditing = roomId !== undefined && roomId !== null;
 
-  // Kontrollerer verdiene og sender rommet til foreldresiden.
+  // Validates values and passes room data to the parent component.
   const handleSubmit = async (event) => {
     event.preventDefault();
     setValidationError('');
@@ -145,7 +145,7 @@ const RoomForm = ({
         </Form.Select>
       </Form.Group>
 
-      {/* Viser valideringsfeil eller feil fra foreldresiden. */}
+      {/* Displays validation errors or errors from the parent component. */}
       {(validationError || error) && (
         <Alert variant="danger" className="fw-bold">
           {validationError || error}

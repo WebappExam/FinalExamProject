@@ -6,13 +6,13 @@ import * as BookingService from './BookingService';
 import * as RoomService from '../RoomService';
 
 
-// Bruker det felles skjemaet til å opprette en booking.
+// Uses the shared form to create a booking.
 const BookingCreatePage = () => {
   const navigate = useNavigate();
 
   const queryClient = useQueryClient();
 
-  // Henter alle rom fra databasen.
+  // Fetches all rooms through the API.
   const { data: rooms = [], isLoading, error } = useQuery({
     queryKey: ['rooms', 'all'],
     queryFn: RoomService.fetchRooms,
@@ -22,7 +22,7 @@ const BookingCreatePage = () => {
     }))
   });
 
-  // Oppretter booking gjennom API-et og oppdaterer bookinglisten.
+  // Creates a booking through the API and refreshes the booking list.
   const createMutation = useMutation({
     mutationFn: BookingService.createBooking,
     onSuccess: () => {
@@ -30,22 +30,22 @@ const BookingCreatePage = () => {
     }
   });
 
-  // Leser valgt rom fra adressen og kontrollerer at det finnes.
+  // Reads the selected room from the URL and checks that it exists.
   const [searchParams] = useSearchParams();
-  const selectedRoom = rooms.find( //søker først
+  const selectedRoom = rooms.find( //Finds the selected room first
     room => Number(room.RoomId) === Number(searchParams.get('roomId'))
   );
-  const [submitting, setSubmitting] = useState(false); //Hold oversikt over pågående lagring
+  const [submitting, setSubmitting] = useState(false); //Tracks the current save operation
 
-  // Sender bookingen videre og åpner oversikten etter lagring.
+  // Saves the booking and returns to the overview.
   const handleCreate = async (booking) => {
     setSubmitting(true); //Det lagres
 
     try {
-      await createMutation.mutateAsync(booking); //Send til API
+      await createMutation.mutateAsync(booking); //Sends the request to the API
       navigate('/bookings');
-    } finally { //Kjører uavhengig fail/pass
-      setSubmitting(false); //nullstill
+    } finally { //Runs after the request regardless of success or failure
+      setSubmitting(false); //Resets the state
     }
   };
 

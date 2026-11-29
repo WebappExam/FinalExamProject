@@ -4,7 +4,7 @@ import LocationForm from './LocationForm';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import * as LocationService from './LocationService';
 
-// Bruker det felles skjemaet til å opprette en lokasjon.
+// Uses the shared form to create a location.
 const LocationCreatePage = () => {
   const navigate = useNavigate();
 
@@ -19,7 +19,7 @@ const LocationCreatePage = () => {
 
   const [submitting, setSubmitting] = useState(false);
 
-  // Sender lokasjonen videre og åpner oversikten etter lagring.
+  // Saves the location and opens the overview.
   const handleCreate = async (location) => {
     setSubmitting(true);
 

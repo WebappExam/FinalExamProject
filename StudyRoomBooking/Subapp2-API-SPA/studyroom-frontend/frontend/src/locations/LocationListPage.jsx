@@ -10,7 +10,7 @@ const LocationListPage = () => {
   const [error, setError] = useState('');
   const queryClient = useQueryClient();
 
-  // Henter oppdatert lokasjonsliste etter vellykket sletting.
+  // Refreshes the location list after successful deletion.
   const deleteMutation = useMutation({
     mutationFn: LocationService.deleteLocation,
     onSuccess: () => {
@@ -18,7 +18,7 @@ const LocationListPage = () => {
     }
   });
 
-  // Henter lokasjoner og holder oversikt over lasting og feil.
+  // Fetches locations and tracks loading and error states.
   const {
     data: locations = [],
     isLoading,
@@ -27,14 +27,14 @@ const LocationListPage = () => {
     queryKey: ['locations'],
     queryFn: LocationService.fetchLocations,
 
-    // Tilpasser API-feltene til navnene vi bruker i visningen.
+    // Maps API fields to the names used in the view.
     select: data => data.map(location => ({
       LocationId: location.locationId,
       Name: location.name
     }))
   });
 
-  // Ber om bekreftelse og viser en melding hvis sletting ikke tillates.
+  // Requests confirmation and displays errors when deletion is denied.
   const handleDelete = async (location) => {
     setError('');
 
@@ -56,12 +56,12 @@ const LocationListPage = () => {
       );
     }
   };
-  // Viser melding mens lokasjonene hentes.
+  // Shows a loading message while locations are fetched.
   if (isLoading) {
     return <p role="status">Laster lokasjoner …</p>;
   }
 
-  // Viser feilmelding hvis API-kallet mislykkes.
+  // Displays an error when the API request fails.
   if (fetchError) {
     return (
       <Alert variant="danger">
@@ -73,7 +73,7 @@ const LocationListPage = () => {
     <div className="text-start">
       <h1>Lokasjoner</h1>
 
-      {/* Viser hvorfor lokasjonen ikke kunne slettes. */}
+      {/* Explains why the location could not be deleted. */}
       {error && (
         <Alert variant="danger" className="fw-bold">
           {error}
@@ -84,7 +84,7 @@ const LocationListPage = () => {
         Opprett ny lokasjon
       </Link>
 
-      {/* Går tilbake til romoversikten uten å laste appen på nytt. */}
+      {/* Returns to the room overview without reloading the application. */}
       <Link to="/rooms" className="btn btn-secondary mb-3 ms-2">
         Tilbake til romoversikten
       </Link>

@@ -7,7 +7,7 @@ import * as BookingService from './BookingService';
 import * as RoomService from '../RoomService';
 import { useAuth } from '../auth/authState';
 
-// Bruker det felles skjemaet til å redigere en booking.
+// Uses the shared form to edit a booking.
 const BookingUpdatePage = () => {
   const navigate = useNavigate();
   const { bookingId } = useParams();
@@ -16,7 +16,7 @@ const BookingUpdatePage = () => {
 
   const queryClient = useQueryClient();
 
-  // Henter alle rom fra databasen.
+  // Fetches all rooms through the API.
   const {
     data: rooms = [],
     isLoading: roomsLoading,
@@ -30,7 +30,7 @@ const BookingUpdatePage = () => {
     }))
   });
 
-  // Henter bookingen som skal redigeres fra API-et.
+  // Fetches the booking to edit from the API.
   const {
     data: booking,
     isLoading,
@@ -49,7 +49,7 @@ const BookingUpdatePage = () => {
     })
   });
 
-  // Oppdaterer bookingen gjennom API-et.
+  // Updates the booking through the API.
   const updateMutation = useMutation({
     mutationFn: BookingService.updateBooking,
     onSuccess: () => {
@@ -65,12 +65,12 @@ const BookingUpdatePage = () => {
     return <p className="text-danger">Kunne ikke hente bookinginformasjonen.</p>;
   }
 
-  // Viser melding dersom bookingen ikke finnes.
+  // Displays a message if the booking does not exist.
   if (!booking) {
     return <p>Bookingen ble ikke funnet.</p>;
   }
 
-  // Oppdaterer bookingen og går tilbake til oversikten.
+  // Updates the booking and returns to the overview.
   const handleUpdate = async (updatedBooking) => {
     setSubmitting(true);
 

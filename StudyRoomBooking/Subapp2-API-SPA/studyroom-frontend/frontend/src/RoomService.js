@@ -1,12 +1,12 @@
 import * as LocationService from './locations/LocationService';
 import { apiRequest } from './services/api';
 
-// Henter en lokasjon med rommene som tilhører den.
+// Fetches a location and its associated rooms.
 export async function fetchLocationRooms(locationId) {
     return apiRequest(`/api/locations/${locationId}/rooms`);
 }
 
-// Oppretter et nytt rom i databasen gjennom API-et.
+// Creates a new room through the API.
 export async function createRoom(room) {
     return apiRequest('/api/rooms', {
         method: 'POST',
@@ -19,12 +19,12 @@ export async function createRoom(room) {
         })
     });
 }
-// Henter ett bestemt rom fra API-et for redigering.
+// Fetches a specific room from the API for editing.
 export async function fetchRoomById(roomId) {
     return apiRequest(`/api/rooms/${roomId}`);
 }
 
-// Lagrer endringer i et eksisterende rom gjennom API-et.
+// Saves changes to an existing room through the API.
 export async function updateRoom(room) {
     return apiRequest(`/api/rooms/${room.RoomId}`, {
         method: 'PUT',
@@ -38,19 +38,19 @@ export async function updateRoom(room) {
         })
     });
 }
-// Sletter et rom dersom serveren tillater det.
+// Deletes a room when permitted by the server.
 export async function deleteRoom(roomId) {
     return apiRequest(`/api/rooms/${roomId}`, {
         method: 'DELETE'
     });
 }
-//Henter alle rom fra alle lokasjoner.
+//Fetches rooms from all locations.
 export async function fetchRooms() {
   const locations = await LocationService.fetchLocations();
 
-  //Håndtere flere forespørsler da rom hentes per lokasjon
+  //Handles multiple requests because rooms are fetched per location
   const locationsWithRooms = await Promise.all(
-    //Samler rom fra ulike lokasjoner i en felles liste
+    //Combines rooms from different locations into one list
     locations.map(location =>
       fetchLocationRooms(location.locationId)
     )

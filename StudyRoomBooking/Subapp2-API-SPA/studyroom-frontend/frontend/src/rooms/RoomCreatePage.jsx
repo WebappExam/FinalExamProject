@@ -5,20 +5,20 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import * as LocationService from '../locations/LocationService';
 import * as RoomService from '../RoomService';
 
-// Mottar lokasjoner og lagringsfunksjonen fra foreldresiden.
-// Vi kobler inn API-lagring når backend er klar.
+// Receives locations and save handling from the parent component.
+// Room creation is handled through the API.
 const RoomCreatePage = () => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
 
-  // Henter lokasjonene fra databasen.
+  // Fetches locations through the API.
   const { data: locations = [], isLoading, error } = useQuery({
     queryKey: ['locations'],
     queryFn: LocationService.fetchLocations
   });
 
-  // Oppretter rom gjennom API-et og oppdaterer romlisten.
+  // Creates a room through the API and refreshes the room list.
   const createMutation = useMutation({
     mutationFn: RoomService.createRoom,
     onSuccess: () => {
@@ -27,7 +27,7 @@ const RoomCreatePage = () => {
   });
   const [submitting, setSubmitting] = useState(false);
 
-  // Sender rommet videre og åpner romoversikten etter vellykket lagring.
+  // Saves the room and navigates to the room overview.
   const handleCreate = async (room) => {
     setSubmitting(true);
 
