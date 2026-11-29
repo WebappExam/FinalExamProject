@@ -5,12 +5,14 @@ import BookingForm from './BookingForm';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import * as BookingService from './BookingService';
 import * as RoomService from '../RoomService';
+import { useAuth } from '../auth/authState';
 
 // Bruker det felles skjemaet til å redigere en booking.
 const BookingUpdatePage = () => {
   const navigate = useNavigate();
   const { bookingId } = useParams();
   const [submitting, setSubmitting] = useState(false);
+  const { email } = useAuth();
 
   const queryClient = useQueryClient();
 
@@ -34,7 +36,7 @@ const BookingUpdatePage = () => {
     isLoading,
     error: fetchError
   } = useQuery({
-    queryKey: ['bookings', bookingId],
+    queryKey: ['bookings', email, bookingId],
     queryFn: () => BookingService.fetchBookingById(bookingId),
     enabled: !!bookingId,
     select: data => ({
