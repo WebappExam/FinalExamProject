@@ -27,24 +27,28 @@
                 <strong>Participants:</strong>
                 @Model.NumberOfParticipants
             </p>
+
             <h5>Description</h5>
 
+            @* Display a fallback message when no description is provided. *@
             <p>
                 @(string.IsNullOrWhiteSpace(Model.Description)
                     ? "No description provided."
                     : Model.Description)
             </p>
 
+            @* Booking management and navigation actions. *@
             <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
                 Rediger booking
             </a>
+
             <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
                 Slett booking
             </a>
+
             <a asp-action="Index" class="btn btn-outline-secondary">
                 Back to Study Sessions
             </a>
-
         </div>
     </div>
 </div>

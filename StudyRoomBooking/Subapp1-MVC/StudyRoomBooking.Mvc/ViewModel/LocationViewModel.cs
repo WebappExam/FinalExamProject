@@ -8,27 +8,27 @@ public class LocationViewModel
 
     public string LocationName { get; set; } = string.Empty;
 
-    //Søketekst som skal vises i søkefelt
+    // Search text displayed in the search field.
     public string? SearchQuery { get; set; }
 
-    //Bygget bruker ønsker å filtrere rom på
+    // Building selected for filtering rooms.
     public string? Building { get; set; }
 
-    //Minste antall personer rom kan ha plass til
+    // Minimum required room capacity.
     public int? MinCapacity { get; set; }
 
-    //Tidsrom bruker ønsker å finne ledige rom i 
+    // Selected time interval for searching room availability.
     public DateTime? StartTime { get; set; }
 
     public DateTime? EndTime { get; set; }
 
-    //Begrenser søkeresultat til ledige rom
+    // Restricts search results to available rooms.
     public bool OnlyAvailable { get; set; }
 
-    //Rom som har overlappende bookinger i valgt tidsrom
+    // IDs of rooms with overlapping bookings during the selected time interval.
     public HashSet<int> OccupiedRoomIds { get; set; } = new();
 
-    //IDs of the current user's favorite rooms.
+    // IDs of the current user's favorite rooms.
     public HashSet<int> FavoriteRoomIds { get; set; } = new();
     public List<Room> Rooms { get; set; } = new();
 }

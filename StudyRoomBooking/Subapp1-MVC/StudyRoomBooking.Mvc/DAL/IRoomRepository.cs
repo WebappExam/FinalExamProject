@@ -1,18 +1,18 @@
 using StudyRoomBooking.Mvc.Models;
 
 namespace StudyRoomBooking.Mvc.DAL;
+
 public interface IRoomRepository
 {
-    //Metoden som skal lagre et nytt rom 
+    // Save a new room to the database.
     Task Create(Room room);
 
-    //Hent rom med Id
+    // Retrieve a room by its ID.
     Task<Room?> GetRoomById(int roomId);
 
-
-    //Lagrer endringer i et eksisterende rom
+    // Save changes to an existing room.
     Task Update(Room room);
-    
-    //Sletter rom med Id
+
+    // Delete a room by its ID.
     Task<bool> Delete(int roomId);
 }

@@ -1,26 +1,17 @@
 using Microsoft.EntityFrameworkCore;
 using StudyRoomBooking.Mvc.Models;
-namespace StudyRoomBooking.Mvc.DAL;
 using StudyRoomBooking.Mvc.DAL.SeedData;
 
-// Creating test data to test if we get our predefined rooms with ID number
-// Example: LocationId = 1 will give you Holmlia and all of its room
+namespace StudyRoomBooking.Mvc.DAL;
 
-
-
+// Seed the database with predefined locations and rooms.
 public static class DbInitializer
 {
     public static async Task SeedAsync(ApplicationDbContext db)
     {
-        await AddLocationWithRoomsAsync (
-            db, "Holmlia", HolmliaRooms.GetRooms());
-
-        await AddLocationWithRoomsAsync (
-            db, "Pilestredet", PilestredetRooms.GetRooms());
-        
-        await AddLocationWithRoomsAsync (
-            db, "Kjeller", KjellerRooms.GetRooms());
-        
+        await AddLocationWithRoomsAsync(db, "Holmlia", HolmliaRooms.GetRooms());
+        await AddLocationWithRoomsAsync(db, "Pilestredet", PilestredetRooms.GetRooms());
+        await AddLocationWithRoomsAsync(db, "Kjeller", KjellerRooms.GetRooms());
     }
 
     private static async Task AddLocationWithRoomsAsync(
@@ -31,6 +22,7 @@ public static class DbInitializer
         var location = await db.Locations
             .FirstOrDefaultAsync(l => l.Name == locationName);
 
+        // Create the location if it does not already exist.
         if (location == null)
         {
             location = new Location
@@ -42,6 +34,7 @@ public static class DbInitializer
             await db.SaveChangesAsync();
         }
 
+        // Add only rooms that do not already exist at this location.
         foreach (var room in rooms)
         {
             var roomExists = await db.Rooms.AnyAsync(r =>

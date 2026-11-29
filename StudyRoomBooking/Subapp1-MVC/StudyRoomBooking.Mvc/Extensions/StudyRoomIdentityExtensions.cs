@@ -16,10 +16,10 @@ public static class StudyRoomIdentityExtensions
         services.AddRazorPages();
 
         services.AddDefaultIdentity<ApplicationUser>(options =>
-            {
-                // MVP: no email confirmation provider is configured yet.
-                options.SignIn.RequireConfirmedAccount = false;
-            })
+        {
+            // MVP: no email confirmation provider is configured yet.
+            options.SignIn.RequireConfirmedAccount = false;
+        })
             .AddRoles<IdentityRole>()
             .AddEntityFrameworkStores<ApplicationDbContext>();
 
@@ -28,10 +28,12 @@ public static class StudyRoomIdentityExtensions
 
     public static async Task EnsureStudyRoomRolesAsync(this WebApplication app)
     {
+        // Create a service scope to access the role manager.
         using var scope = app.Services.CreateScope();
         var roleManager = scope.ServiceProvider
             .GetRequiredService<RoleManager<IdentityRole>>();
 
+        // Create the required roles only if they do not already exist.
         foreach (var roleName in new[] { "User", "Admin" })
         {
             if (await roleManager.RoleExistsAsync(roleName))
@@ -40,6 +42,8 @@ public static class StudyRoomIdentityExtensions
             }
 
             var result = await roleManager.CreateAsync(new IdentityRole(roleName));
+
+            // Stop application startup if role creation fails.
             if (!result.Succeeded)
             {
                 var errors = string.Join("; ",

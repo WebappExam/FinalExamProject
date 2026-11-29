@@ -2,6 +2,7 @@ using StudyRoomBooking.Mvc.Models;
 
 namespace StudyRoomBooking.Mvc.DAL.SeedData;
 
+// Define predefined room data for the Kjeller location.
 public static class KjellerRooms
 {
     public static Room[] GetRooms()
@@ -66,8 +67,8 @@ public static class KjellerRooms
             CreateRoom("F112", 60, "Classroom"),
             CreateRoom("E120, Ingrid Espelid Hovigs auditorium", 69, "Auditorium"),
             CreateRoom("F211", 70, "Classroom"),
-            CreateRoom( "E111, Gudrun Wolans auditorium", 115, "Auditorium"),
-            CreateRoom("E101, Grete Prytz Kittelsens auditorium", 200,"Auditorium"),
+            CreateRoom("E111, Gudrun Wolans auditorium", 115, "Auditorium"),
+            CreateRoom("E101, Grete Prytz Kittelsens auditorium", 200, "Auditorium"),
             CreateRoom("Lesesal med takterrasse", 300, "KK room"),
             CreateRoom("Vestre Gate", 1000, "Special-purpose room"),
             CreateRoom("Søndre Gate", 1000, "Special-purpose room"),
@@ -75,6 +76,7 @@ public static class KjellerRooms
         };
     }
 
+    // Create a room with the shared building name and default availability value.
     private static Room CreateRoom(
         string roomName,
         int capacity,

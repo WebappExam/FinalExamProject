@@ -1,24 +1,15 @@
-using System.ComponentModel.DataAnnotations;
 namespace StudyRoomBooking.Mvc.Models;
 
-
-/*
-This class is the link that creates the Many-to-Many (N:M) relationship.
-Without this class, a user could not sign up for multiple bookings,
-and a booking could not have multiple participants 
-*/
-
+// Represents the many-to-many relationship between users and room bookings.
 public class BookingParticipant
 {
     public int Id { get; set; }
 
-    //Connecting it to RoomBooking (meaning the booking made)
+    // Foreign key and navigation property for the associated booking.
     public int RoomBookingId { get; set; }
     public RoomBooking RoomBooking { get; set; } = null!;
 
-
-// Connecting the participants to a booking
+    //Foreign key and navigation property for the participating user.
     public string UserId { get; set; } = string.Empty;
     public ApplicationUser User { get; set; } = null!;
-
 }

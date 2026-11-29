@@ -5,24 +5,24 @@ namespace StudyRoomBooking.Mvc.DAL;
 
 public interface ILocationRepository
 {
-    // Retrieve all locations
+    // Retrieve all locations in alphabetical order.
     Task<List<Location>> GetAllAsync();
 
-    // Retrieve a location by ID
+    // Retrieve all locations ordered by name.
     Task<Location?> GetByIdAsync(int locationId);
 
-    // Retrieve a location with its rooms
+    // Retrieve a location with its associated rooms.
     Task<Location?> GetWithRoomsAsync(int locationId);
 
-    // Create a location
+    // Create a new location.
     Task CreateAsync(Location location);
 
-    // Update a location
+    // Update an existing location.
     Task UpdateAsync(Location location);
 
-    // Delete only when the location has no rooms
+    // Delete a location only if it exists and contains no rooms.
     Task<bool> DeleteAsync(int locationId);
 
-    // Check if another location already has the same name
+    // Check for duplicate location names, excluding the current location when editing.
     Task<bool> NameExistsAsync(string name, int? excludeLocationId = null);
 }

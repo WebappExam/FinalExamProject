@@ -1,4 +1,3 @@
-
 using Microsoft.EntityFrameworkCore;
 using StudyRoomBooking.Mvc.Models;
 
@@ -22,7 +21,7 @@ public class LocationRepository : ILocationRepository
             .ToListAsync();
     }
 
-    // Get one location
+    // Retrieve a location by its ID.
     public async Task<Location?> GetByIdAsync(int locationId)
     {
         return await _db.Locations
@@ -31,7 +30,7 @@ public class LocationRepository : ILocationRepository
                 location.LocationId == locationId);
     }
 
-    // Get location with rooms
+    // Retrieve a location together with its associated rooms.
     public async Task<Location?> GetWithRoomsAsync(int locationId)
     {
         return await _db.Locations
@@ -41,21 +40,21 @@ public class LocationRepository : ILocationRepository
                 location.LocationId == locationId);
     }
 
-    // Create a new location
+    // Create a new location.
     public async Task CreateAsync(Location location)
     {
         _db.Locations.Add(location);
         await _db.SaveChangesAsync();
     }
 
-    // Update an existing location
+    // Update an existing location.
     public async Task UpdateAsync(Location location)
     {
         _db.Locations.Update(location);
         await _db.SaveChangesAsync();
     }
 
-    // Delete a location only if it contains no rooms
+    // Delete a location only if it exists and contains no rooms.
     public async Task<bool> DeleteAsync(int locationId)
     {
         var location = await _db.Locations
@@ -66,7 +65,7 @@ public class LocationRepository : ILocationRepository
             return false;
         }
 
-        // Prevent deletion when rooms are assigned to this location
+        // Prevent deletion when rooms are assigned to this location.
         bool hasRooms = await _db.Rooms
             .AnyAsync(room => room.LocationId == locationId);
 
@@ -81,16 +80,17 @@ public class LocationRepository : ILocationRepository
         return true;
     }
 
-    // Check for duplicate location names
+    // Check for duplicate location names, excluding the current location when editing.
     public async Task<bool> NameExistsAsync(
         string name,
         int? excludeLocationId = null)
     {
-        var normalizedName = name.Trim().ToLower(); //Remove space in beginning and of text and convert to small letters, normalized name stores results
+        // Normalize the name by trimming whitespace and converting it to lowercase.
+        var normalizedName = name.Trim().ToLower();
 
         return await _db.Locations.AnyAsync(location =>
             location.Name.ToLower() == normalizedName &&
             (!excludeLocationId.HasValue ||
-             location.LocationId != excludeLocationId.Value));
+                location.LocationId != excludeLocationId.Value));
     }
 }

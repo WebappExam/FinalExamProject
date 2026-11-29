@@ -1,9 +1,9 @@
 using StudyRoomBooking.Mvc.Models;
-namespace StudyRoomBooking.Mvc.DAL;
 using Microsoft.EntityFrameworkCore;
 
-public class RoomRepository : IRoomRepository
+namespace StudyRoomBooking.Mvc.DAL;
 
+public class RoomRepository : IRoomRepository
 {
     private readonly ApplicationDbContext _db;
 
@@ -12,28 +12,28 @@ public class RoomRepository : IRoomRepository
         _db = db;
     }
 
-    //Hent rom med Id, eller null hvis rommet ikke finnes
+    // Retrieve a room by its ID, or return null if it does not exist.
     public async Task<Room?> GetRoomById(int roomId)
-
     {
         return await _db.Rooms.FindAsync(roomId);
     }
 
-    //Metoden som skal lagre et nytt rom 
+    // Save a new room to the database.
     public async Task Create(Room room)
     {
         _db.Rooms.Add(room);
         await _db.SaveChangesAsync();
     }
-    //Lagrer endringer i et eksisterende rom
+
+    // Save changes to an existing room.
     public async Task Update(Room room)
     {
         _db.Rooms.Update(room);
         await _db.SaveChangesAsync();
     }
 
-//Sletter rom bare hvis det ikke finnes noen bookinger for rommet
-public async Task<bool> Delete(int roomId)
+    // Delete the room only if it exists and has no bookings.
+    public async Task<bool> Delete(int roomId)
     {
         var room = await _db.Rooms
             .Include(r => r.Bookings)
@@ -41,19 +41,12 @@ public async Task<bool> Delete(int roomId)
 
         if (room == null || room.Bookings.Any())
         {
-            // Rommet finnes, men har bookinger, så vi kan ikke slette det
             return false;
         }
+
         _db.Rooms.Remove(room);
         await _db.SaveChangesAsync();
 
-
         return true;
-
     }
-
-
-
-
-
 }

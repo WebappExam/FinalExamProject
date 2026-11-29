@@ -1,13 +1,15 @@
 @model StudyRoomBooking.Mvc.viewModel.RoomCreateViewModel
+
 @{
     ViewData["Title"] = "Opprett nytt rom";
 }
 
 <h1 class="room-page-title">Opprett nytt rom</h1>
+
 <form asp-controller="RoomLocation" asp-action="Create" method="post" class="booking-form">
     <div asp-validation-summary="ModelOnly" class="text-danger fw-bold"></div>
 
-    @*Beholder kobling til valgt lokasjon*@
+    @* Preserve the selected location when submitting the form. *@
     <input asp-for="LocationId" type="hidden" />
 
     <div class="mb-3">
@@ -28,13 +30,14 @@
         <span asp-validation-for="Building" class="text-danger fw-bold"></span>
     </div>
 
-    @* Kobler romtypefeltet til ViewModelen og viser valideringsfeil. *@
+    @* Bind the room type field to the ViewModel and display validation errors. *@
     <div class="mb-3">
         <label asp-for="RoomType" class="form-label">Romtype</label>
         <input asp-for="RoomType" class="form-control" />
         <span asp-validation-for="RoomType" class="text-danger fw-bold"></span>
     </div>
 
+    @* Room creation and navigation actions. *@
     <div class="booking-form-actions">
         <button type="submit" class="btn room-search-button">
             Opprett rom
@@ -49,6 +52,6 @@
 
 @section Scripts
 {
-    @* Aktiverer klientvalidering for feltene i romskjemaet. *@
+    @* Enable client-side validation for the room creation form. *@
     <partial name="_ValidationScriptsPartial" />
 }

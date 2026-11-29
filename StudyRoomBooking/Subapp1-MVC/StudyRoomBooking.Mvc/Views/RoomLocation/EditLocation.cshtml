@@ -7,12 +7,15 @@
 <div class="room-page">
     <h1 class="room-page-title">Rediger lokasjon</h1>
 
+    @* Form for updating an existing location. *@
     <form asp-action="EditLocation" asp-route-id="@Model.LocationId" method="post" class="booking-form">
-
+        @* Preserve the ID of the location being edited. *@
         <input asp-for="LocationId" type="hidden" />
 
+        @* Display model-level validation errors. *@
         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
+        @* Location name input and validation. *@
         <div class="mb-3">
             <label asp-for="Name" class="form-label">
                 Lokasjonsnavn
@@ -23,6 +26,7 @@
             <span asp-validation-for="Name" class="text-danger"></span>
         </div>
 
+        @* Form submission and cancellation actions. *@
         <div class="booking-form-actions">
             <button type="submit" class="btn room-search-button">
                 Lagre endringer
@@ -35,6 +39,7 @@
     </form>
 </div>
 
-@section Scripts {
+@section Scripts
+{
     <partial name="_ValidationScriptsPartial" />
 }

@@ -1,43 +1,50 @@
 @model StudyRoomBooking.Mvc.viewModel.RoomUpdateViewModel
+
 @{
     ViewData["Title"] = "Rediger rom";
 }
 
 <h1 class="room-page-title">Rediger rom</h1>
+@* Form for updating an existing room. *@
 <form asp-controller="RoomLocation" asp-action="Update" method="post" class="booking-form">
+    @* Display model-level validation errors. *@
     <div asp-validation-summary="ModelOnly" class="text-danger fw-bold"></div>
 
-    @*Beholder kobling til valgt lokasjon*@
+    @* Preserve the selected location when submitting the form. *@
     <input asp-for="LocationId" type="hidden" />
 
-    @*Identifiser rom som skal oppdateres*@
+    @* Identifies the room being updated. *@
     <input asp-for="RoomId" type="hidden" />
 
+    @* Room name input and validation. *@
     <div class="mb-3">
         <label asp-for="RoomName" class="form-label">Romnavn</label>
         <input asp-for="RoomName" class="form-control" />
         <span asp-validation-for="RoomName" class="text-danger"></span>
     </div>
 
+    @* Capacity input and validation. *@
     <div class="mb-3">
         <label asp-for="Capacity" class="form-label">Kapasitet</label>
         <input asp-for="Capacity" type="number" class="form-control" />
         <span asp-validation-for="Capacity" class="text-danger fw-bold"></span>
     </div>
 
+    @* Building input and validation. *@
     <div class="mb-3">
         <label asp-for="Building" class="form-label">Bygg</label>
         <input asp-for="Building" class="form-control" />
         <span asp-validation-for="Building" class="text-danger"></span>
     </div>
 
-    @* Kobler romtypefeltet til ViewModelen og viser valideringsfeil. *@
+    @* Bind the room type field to the ViewModel and display validation errors. *@
     <div class="mb-3">
         <label asp-for="RoomType" class="form-label">Romtype</label>
         <input asp-for="RoomType" class="form-control" />
         <span asp-validation-for="RoomType" class="text-danger fw-bold"></span>
     </div>
 
+    @* Room update and cancellation actions. *@
     <div class="booking-form-actions">
         <button type="submit" class="btn room-search-button">
             Lagre endringer
@@ -52,6 +59,6 @@
 
 @section Scripts
 {
-    @* Aktiverer klientvalidering for feltene i romskjemaet. *@
+    @* Enable client-side validation for the room update form. *@
     <partial name="_ValidationScriptsPartial" />
 }

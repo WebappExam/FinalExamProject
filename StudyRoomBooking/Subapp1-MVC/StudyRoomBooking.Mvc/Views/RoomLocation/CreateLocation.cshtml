@@ -3,12 +3,16 @@
 @{
     ViewData["Title"] = "Ny lokasjon";
 }
+
 <div class="room-page">
     <h1 class="room-page-title">Opprett lokasjon</h1>
 
+    @* Form for creating a new location. *@
     <form asp-action="CreateLocation" method="post" class="booking-form">
+        @* Display model-level validation errors. *@
         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
+        @* Location name input and validation. *@
         <div class="mb-3">
             <label asp-for="Name" class="form-label">
                 Lokasjonsnavn
@@ -19,6 +23,7 @@
             <span asp-validation-for="Name" class="text-danger"></span>
         </div>
 
+        @* Form submission and cancellation actions. *@
         <div class="booking-form-actions">
             <button type="submit" class="btn room-search-button">
                 Opprett lokasjon
@@ -27,10 +32,10 @@
                 Avbryt
             </a>
         </div>
-    </a>
-</form>
+    </form>
 </div>
 
-@section Scripts {
+@section Scripts
+{
     <partial name="_ValidationScriptsPartial" />
 }

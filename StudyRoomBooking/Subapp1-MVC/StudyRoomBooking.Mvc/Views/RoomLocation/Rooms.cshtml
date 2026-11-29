@@ -3,6 +3,7 @@
 @{
     ViewData["Title"] = $"Rom på {Model.LocationName}";
 
+    // Preserve the current URL when adding or removing favorite rooms
     var returnUrl =
         $"{Context.Request.PathBase}{Context.Request.Path}{Context.Request.QueryString}";
 }
@@ -15,14 +16,14 @@
 </a>
 @if (User.IsInRole("Admin"))
 {
-    @*Åpner skjema for oprettelse med valgt lokasjon*@
+    @* Display the room creation link only to administrators. *@
     <a asp-controller="RoomLocation" asp-action="Create" asp-route-locationId="@Model.LocationId"
        class="btn room-search-button ms-3">
         Opprett nytt rom
     </a>
 }
 
-@*Søker etter romnavn for valgt lokasjon*@
+@* Search and filter rooms at the selected location. *@
 <form asp-controller="RoomLocation" asp-action="Rooms" method="get" class="room-search-panel">
 
     <input type="hidden" name="locationId" value="@Model.LocationId" />
@@ -33,14 +34,14 @@
                    placeholder="Skriv romnavn" />
         </div>
 
-        @*Beholder bygg filter i felt etter søk*@
+        @* Preserve the building filter after searching. *@
         <div>
             <label for="building" class="form-label">Bygg:</label>
             <input type="text" id="building" name="building" value="@Model.Building" class="form-control"
                    placeholder="Skriv bygg" />
         </div>
 
-        @*Filtrer på minst antall plasser i rommet*@
+        @* Filter rooms by minimum capacity. *@
         <div>
             <label for="minCapacity" class="form-label">Minste kapasitet:</label>
             <input type="number" id="minCapacity" name="minCapacity" value="@Model.MinCapacity" min="1" step="1"
@@ -48,7 +49,7 @@
         </div>
 
 
-        @* Velg ønsket tidsperiode for rombooking *@
+        @* Select the desired time interval for room availability. *@
         <div>
             <label for="startTime" class="form-label mt-3">
                 Starttidspunkt:
@@ -66,8 +67,7 @@
         </div>
     </div>
 
-    @* Vis bare rom som er ledige i valgt tidsperiode *@
-
+    @* Filter results to show only available rooms. *@
     <div asp-validation-summary="All" class="text-danger fw-bold mt-3 mb-2"></div>
     <div class="form-check mt-3">
 
@@ -82,9 +82,9 @@
     <button type="submit" class="btn room-search-button mt-2">Søk</button>
 </form>
 
-@if (!ViewData.ModelState.IsValid) @*eks condition rendering - Feilmelding vises og romlisten skjules*@
+@if (!ViewData.ModelState.IsValid)
 {
-    @*Romlisten skjules når søk er ugyldig*@
+    @* Hide the room list when the search input is invalid. *@
 }
 else if (Model.Rooms.Count == 0)
 {
@@ -103,10 +103,10 @@ else
                         <p>Bygg: @room.Building</p>
                         <p>Romtype: @room.RoomType</p>
 
-
+                        @* Display room availability for a valid time interval. *@
                         @if (Model.StartTime.HasValue &&
                              Model.EndTime.HasValue &&
-                            Model.StartTime.Value < Model.EndTime.Value)
+                             Model.StartTime.Value < Model.EndTime.Value)
                         {
                             <p>
                                 Status:
@@ -124,27 +124,28 @@ else
 
                         <div class="location-actions">
 
-
+                            @* Display room management actions only to administrators. *@
                             @if (User.IsInRole("Admin"))
                             {
-                                @*Åpner skjema for oppdatering av rom*@
+                                @* Open the room update form. *@
                                 <a asp-controller="RoomLocation" asp-action="Update" asp-route-roomId="@room.RoomId"
                                    class="btn btn-outline-dark">
                                     Rediger
                                 </a>
 
-                                @*Åpner skjema for sletting av rom*@
+                                @* Open the room deletion confirmation page. *@
                                 <a asp-controller="RoomLocation" asp-action="Delete" asp-route-roomId="@room.RoomId"
                                    class="btn btn-outline-danger">
                                     Slett
                                 </a>
                             }
-                            @*Åpner bookingskjema for valgt rom*@
+                            @* Open the booking form for the selected room. *@
                             <a asp-controller="RoomBooking" asp-action="Create" asp-route-roomId="@room.RoomId"
                                class="btn room-search-button">
                                 Book rom
                             </a>
 
+                            @* Display favorite room actions only to authenticated users. *@
                             @if (User.Identity?.IsAuthenticated == true)
                             {
                                 var isFavorite = Model.FavoriteRoomIds.Contains(room.RoomId);

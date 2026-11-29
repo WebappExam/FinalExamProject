@@ -1,8 +1,6 @@
 namespace StudyRoomBooking.Mvc.viewModel;
 
-
-//This gives our views only the data they need,
-//  without exposing organizer IDs or other sensitive information.
+// Provides booking details to the view without exposing the organizer's ID.
 public class RoomBookingDetailsViewModel
 {
     public int Id { get; set; }
