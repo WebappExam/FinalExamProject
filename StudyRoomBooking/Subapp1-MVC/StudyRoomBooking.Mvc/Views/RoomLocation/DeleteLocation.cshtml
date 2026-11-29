@@ -1,46 +1,47 @@
-@model StudyRoomBooking.Mvc.Models.Location
+@model StudyRoomBooking.Mvc.viewModel.LocationDeleteViewModel
 
 @{
-    ViewData["Title"] = "Slett lokasjon";
+    ViewData["Title"] = "Delete location";
 }
 
 <div class="room-page">
-    <h1 class="room-page-title">Slett lokasjon</h1>
-    <div class="booking-form">
-        @* Display model-level validation errors. *@
-        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <h1 class="room-page-title">Delete location</h1>
 
-        @* Display a warning if the location still contains rooms. *@
-        @if (Model.Rooms.Any())
+    <div class="booking-form">
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger mb-3">
+        </div>
+
+        @if (Model.RoomCount > 0)
         {
             <div class="alert alert-danger">
-                Denne lokasjonen har @Model.Rooms.Count rom
-                og kan ikke slettes før rommene er fjernet.
+                This location contains @Model.RoomCount rooms.
+                Remove the rooms before deleting the location.
             </div>
         }
         else
         {
-            @* Ask the user to confirm the deletion. *@
             <p>
-                Er du sikker på at du vil slette
+                Are you sure you want to delete
                 <strong>@Model.Name</strong>?
             </p>
         }
 
         <div class="booking-form-actions">
-            @* Display the delete form only when the location has no rooms. *@
-            @if (!Model.Rooms.Any())
+            @if (Model.RoomCount == 0)
             {
-                <form asp-action="DeleteLocation" asp-route-id="@Model.LocationId" method="post">
+                <form asp-action="DeleteLocation"
+                      asp-route-id="@Model.LocationId"
+                      method="post">
+
                     <button type="submit" class="btn btn-danger">
-                        Ja, slett lokasjon
+                        Yes, delete location
                     </button>
                 </form>
             }
 
-            @* Return to the location overview without deleting. *@
             <a asp-action="Index" class="btn btn-outline-dark">
-                Avbryt
+                Cancel
             </a>
         </div>
     </div>

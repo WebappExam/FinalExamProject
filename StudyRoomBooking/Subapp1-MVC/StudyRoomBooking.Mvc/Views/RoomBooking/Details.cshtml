@@ -30,25 +30,46 @@
 
             <h5>Description</h5>
 
-            @* Display a fallback message when no description is provided. *@
+            @* Display a fallback message when no description is provided *@
             <p>
                 @(string.IsNullOrWhiteSpace(Model.Description)
                     ? "No description provided."
                     : Model.Description)
             </p>
 
-            @* Booking management and navigation actions. *@
-            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
-                Rediger booking
-            </a>
+            @* Booking management and navigation actions *@
+            <div class="d-flex flex-wrap gap-2">
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-dark">
+                        Rediger booking
+                    </a>
 
-            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
-                Slett booking
-            </a>
+                    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+                        Slett booking
+                    </a>
 
-            <a asp-action="Index" class="btn btn-outline-secondary">
-                Back to Study Sessions
-            </a>
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        Tilbake til alle bookinger
+                    </a>
+                }
+                else
+                {
+                    <form asp-controller="RoomBooking" asp-action="Cancel" method="post">
+
+                        <input type="hidden" name="bookingId" value="@Model.Id" />
+
+                        <button type="submit" class="btn btn-outline-danger"
+                                onclick="return confirm('Er du sikker på at du vil slette bookingen?');">
+                            Slett booking
+                        </button>
+                    </form>
+
+                    <a asp-action="MyBookings" class="btn btn-outline-secondary">
+                        Tilbake til mine bookinger
+                    </a>
+                }
+            </div>
         </div>
     </div>
 </div>
