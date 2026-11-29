@@ -12,7 +12,8 @@ using Microsoft.AspNetCore.Authorization;
 public class RoomBookingsController(
     IRoomBookingRepository bookingRepository,
     IRoomRepository roomRepository,
-    ApplicationDbContext db) : ControllerBase
+    ApplicationDbContext db,
+    ILogger<RoomBookingsController> logger) : ControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<List<RoomBookingDto>>> GetBookings()
@@ -27,6 +28,7 @@ public class RoomBookingsController(
         var booking = await bookingRepository.GetByIdAsync(bookingId);
         if (booking is null)
         {
+            logger.LogWarning("Booking {BookingId} was not found", bookingId);
             return Problem(
                 title: "Booking not found",
                 detail: $"Booking with ID {bookingId} does not exist.",
@@ -46,12 +48,14 @@ public class RoomBookingsController(
         if (string.IsNullOrWhiteSpace(organizerId) ||
             !await db.Users.AnyAsync(user => user.Id == organizerId))
         {
+            logger.LogWarning("Booking creation rejected because the authenticated organizer is invalid");
             return Unauthorized();
         }
 
         var room = await roomRepository.GetRoomById(request.RoomId);
         if (room is null)
         {
+            logger.LogWarning("Booking creation rejected because room {RoomId} was not found", request.RoomId);
             return BadRequest(new ValidationProblemDetails(
                 new Dictionary<string, string[]>
                 {
@@ -69,6 +73,11 @@ public class RoomBookingsController(
                 request.StartTime!.Value,
                 request.EndTime!.Value))
         {
+            logger.LogWarning(
+                "Booking creation rejected because room {RoomId} is already booked between {StartTime} and {EndTime}",
+                request.RoomId,
+                request.StartTime,
+                request.EndTime);
             return Problem(
                 title: "Booking conflict",
                 detail: "The room is already booked during this time.",
@@ -101,6 +110,7 @@ public class RoomBookingsController(
         var booking = await bookingRepository.GetByIdAsync(bookingId);
         if (booking is null)
         {
+            logger.LogWarning("Booking update rejected because booking {BookingId} was not found", bookingId);
             return Problem(
                 title: "Booking not found",
                 detail: $"Booking with ID {bookingId} does not exist.",
@@ -110,6 +120,7 @@ public class RoomBookingsController(
         var room = await roomRepository.GetRoomById(request.RoomId);
         if (room is null)
         {
+            logger.LogWarning("Booking update rejected because room {RoomId} was not found", request.RoomId);
             return BadRequest(new ValidationProblemDetails(
                 new Dictionary<string, string[]>
                 {
@@ -128,6 +139,11 @@ public class RoomBookingsController(
                 request.EndTime!.Value,
                 bookingId))
         {
+            logger.LogWarning(
+                "Booking update rejected because room {RoomId} is already booked between {StartTime} and {EndTime}",
+                request.RoomId,
+                request.StartTime,
+                request.EndTime);
             return Problem(
                 title: "Booking conflict",
                 detail: "The room is already booked during this time.",
@@ -151,6 +167,7 @@ public class RoomBookingsController(
         var deleted = await bookingRepository.DeleteAsync(bookingId);
         if (!deleted)
         {
+            logger.LogWarning("Booking deletion rejected because booking {BookingId} was not found", bookingId);
             return Problem(
                 title: "Booking not found",
                 detail: $"Booking with ID {bookingId} does not exist.",

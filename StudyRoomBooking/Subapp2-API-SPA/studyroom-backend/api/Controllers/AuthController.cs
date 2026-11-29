@@ -28,6 +28,7 @@ public class AuthController(
 
         if (existingUser != null)
         {
+            logger.LogWarning("Registration rejected because email {Email} already exists", request.Email);
             return Conflict(new
             {
                 message = "An account with this email already exists."
@@ -49,6 +50,7 @@ public class AuthController(
 
         if (!result.Succeeded)
         {
+            logger.LogWarning("Registration failed for email {Email}", request.Email);
             return BadRequest(new
             {
                 errors = result.Errors.Select(e => e.Description)
@@ -73,10 +75,6 @@ public class AuthController(
             });
         }
 
-        logger.LogInformation(
-            "Registered new user {UserId}",
-            user.Id);
-
         return Ok(new
         {
             message = "Registration successful."
@@ -95,6 +93,7 @@ public class AuthController(
             !await userManager.CheckPasswordAsync(
                 user, request.Password))
         {
+            logger.LogWarning("Login rejected for email {Email}", request.Email);
             return Unauthorized(new
             {
                 message = "Invalid email or password."
@@ -140,11 +139,6 @@ public class AuthController(
 
         var tokenString =
             new JwtSecurityTokenHandler().WriteToken(token);
-
-        logger.LogInformation(
-            "User {UserId} logged in",
-            user.Id);
-
         return Ok(new
         {
             token = tokenString,

@@ -28,6 +28,7 @@ public class LocationsController(
         var location = await locationRepository.GetByIdAsync(locationId);
         if (location is null)
         {
+            logger.LogWarning("Location {LocationId} was not found", locationId);
             return Problem(
                 title: "Location not found",
                 detail: $"Location with ID {locationId} does not exist.",
@@ -44,6 +45,7 @@ public class LocationsController(
         var location = await locationRepository.GetWithRoomsAsync(locationId);
         if (location is null)
         {
+            logger.LogWarning("Location {LocationId} was not found", locationId);
             return Problem(
                 title: "Location not found",
                 detail: $"Location with ID {locationId} does not exist.",
@@ -64,6 +66,7 @@ public class LocationsController(
         var name = request.Name.Trim();
         if (await locationRepository.NameExistsAsync(name))
         {
+            logger.LogWarning("A location named {Name} already exists", name);
             return Problem(
                 title: "Location conflict",
                 detail: "A location with this name already exists.",
@@ -72,7 +75,6 @@ public class LocationsController(
 
         var location = new Location { Name = name };
         await locationRepository.CreateAsync(location);
-        logger.LogInformation("Created location {LocationId}", location.LocationId);
 
         return CreatedAtAction(
             nameof(GetLocation),
@@ -86,6 +88,7 @@ public class LocationsController(
         var location = await locationRepository.GetByIdAsync(locationId);
         if (location is null)
         {
+            logger.LogWarning("Location update rejected because location {LocationId} was not found", locationId);
             return Problem(
                 title: "Location not found",
                 detail: $"Location with ID {locationId} does not exist.",
@@ -95,15 +98,14 @@ public class LocationsController(
         var name = request.Name.Trim();
         if (await locationRepository.NameExistsAsync(name, locationId))
         {
+            logger.LogWarning("A location named {Name} already exists", name);
             return Problem(
                 title: "Location conflict",
                 detail: "A location with this name already exists.",
                 statusCode: StatusCodes.Status409Conflict);
         }
-
         location.Name = name;
         await locationRepository.UpdateAsync(location);
-        logger.LogInformation("Updated location {LocationId}", locationId);
 
         return NoContent();
     }
@@ -113,6 +115,7 @@ public class LocationsController(
     {
         if (await locationRepository.GetByIdAsync(locationId) is null)
         {
+            logger.LogWarning("Location deletion rejected because location {LocationId} was not found", locationId);
             return Problem(
                 title: "Location not found",
                 detail: $"Location with ID {locationId} does not exist.",
@@ -121,13 +124,12 @@ public class LocationsController(
 
         if (!await locationRepository.DeleteAsync(locationId))
         {
+            logger.LogWarning("Location {LocationId} could not be deleted because it has rooms", locationId);
             return Problem(
                 title: "Location conflict",
                 detail: "A location with rooms cannot be deleted.",
                 statusCode: StatusCodes.Status409Conflict);
         }
-
-        logger.LogInformation("Deleted location {LocationId}", locationId);
         return NoContent();
     }
 
