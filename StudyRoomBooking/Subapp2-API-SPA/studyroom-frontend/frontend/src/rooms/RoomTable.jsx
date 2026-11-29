@@ -1,7 +1,7 @@
 import { Table, Button } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 
-// Mottar romlisten fra RoomListPage gjennom props.
+// Receives the room list from RoomListPage through props.
 const RoomTable = ({ rooms, onRoomDeleted, isAdmin = false }) => {
   return (
     <Table striped hover responsive className="room-results-table">
@@ -18,7 +18,7 @@ const RoomTable = ({ rooms, onRoomDeleted, isAdmin = false }) => {
       </thead>
 
       <tbody>
-        {/* Lager en tabellrad for hvert rom i listen. */}
+        {/* Renders one table row for each room. */}
         {rooms.map(room => (
           <tr key={room.roomId}>
             <td>{room.roomId}</td>

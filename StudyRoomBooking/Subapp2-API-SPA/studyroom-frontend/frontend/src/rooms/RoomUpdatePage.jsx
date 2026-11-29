@@ -7,14 +7,14 @@ import * as RoomService from '../RoomService';
 
 
 const RoomUpdatePage = () => {
-  // Henter rom-ID fra nettadressen.
+  // Reads the room ID from the URL.
   const { roomId } = useParams();
   const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
 
   const queryClient = useQueryClient();
 
-  // Henter lokasjonene fra databasen.
+  // Fetches locations through the API.
   const {
     data: locations = [],
     isLoading: locationsLoading,
@@ -24,7 +24,7 @@ const RoomUpdatePage = () => {
     queryFn: LocationService.fetchLocations
   });
 
-  // Henter rommet som skal redigeres fra API-et.
+  // Fetches the room to edit from the API.
   const {
     data: room,
     isLoading,
@@ -44,7 +44,7 @@ const RoomUpdatePage = () => {
     })
   });
 
-  // Oppdaterer rommet og markerer romlisten for ny henting.
+  // Updates the room and invalidates the room list cache.
   const updateMutation = useMutation({
     mutationFn: RoomService.updateRoom,
     onSuccess: () => {
@@ -73,7 +73,7 @@ const RoomUpdatePage = () => {
     return <p className="text-danger">Kunne ikke hente rommet.</p>;
   }
 
-  // Håndterer en adresse som peker på et rom som ikke finnes.
+  // Handles URLs referring to rooms that do not exist.
   if (!room) {
     return (
       <div className="text-start">

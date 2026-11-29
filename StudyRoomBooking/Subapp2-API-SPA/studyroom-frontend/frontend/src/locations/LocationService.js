@@ -1,11 +1,11 @@
 import { apiRequest } from '../services/api';
 
-// Henter alle lokasjoner fra API-et.
+// Fetches all locations from the API.
 export async function fetchLocations() {
   return apiRequest('/api/locations');
 }
 
-// Oppretter en lokasjon i databasen gjennom API-et.
+// Creates a location through the API.
 export async function createLocation(location) {
   return apiRequest('/api/locations', {
     method: 'POST',
@@ -15,12 +15,12 @@ export async function createLocation(location) {
   });
 }
 
-// Henter én lokasjon for redigering.
+// Fetches a location for editing.
 export async function fetchLocationById(locationId) {
   return apiRequest(`/api/locations/${locationId}`);
 }
 
-// Lagrer endringer i en eksisterende lokasjon.
+// Saves changes to an existing location.
 export async function updateLocation(location) {
   return apiRequest(`/api/locations/${location.LocationId}`, {
     method: 'PUT',
@@ -30,7 +30,7 @@ export async function updateLocation(location) {
   });
 }
 
-// Sletter en lokasjon dersom serveren tillater det.
+// Deletes a location when permitted by the server.
 export async function deleteLocation(locationId) {
   return apiRequest(`/api/locations/${locationId}`, {
     method: 'DELETE'

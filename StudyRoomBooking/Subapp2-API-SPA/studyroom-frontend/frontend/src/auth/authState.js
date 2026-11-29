@@ -3,7 +3,7 @@ import { createContext, useContext } from 'react';
 // Deler autentiseringsinformasjon mellom komponentene.
 export const AuthContext = createContext(null);
 
-// Gjør det enkelt å hente innloggingsstatus og auth-funksjoner.
+// Provides access to authentication state and functions.
 export function useAuth() {
   const context = useContext(AuthContext);
 

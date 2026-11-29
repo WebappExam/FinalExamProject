@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Form, Button, Alert } from 'react-bootstrap';
 
-// Felles skjema for oppretting og redigering av bookinger.
+// Shared form for creating and editing bookings.
 const BookingForm = ({
     onBookingChanged,
     onCancel,
@@ -19,47 +19,47 @@ const BookingForm = ({
     const [validationError, setValidationError] = useState('');
     const isEditing = bookingId !== undefined && bookingId !== null;
 
-    // Sender bookinginformasjonen til foreldresiden.
+    // Passes booking information to the parent component.
     const handleSubmit = async (event) => {
         event.preventDefault();
 
         setValidationError('');
 
-        // Kontrollerer at brukeren har valgt et gyldig rom.
+        // Checks that a valid room has been selected.
         if (!rooms.some(room => room.RoomId === Number(roomId))) {
             setValidationError('Du må velge et gyldig rom.');
             return;
         }
 
-        // Kontrollerer at starttid og sluttid er fylt ut.
+        // Checks that start and end times are provided.
         if (!startTime || !endTime) {
             setValidationError('Du må velge starttid og sluttid.');
             return;
         }
 
-        // Gjør tidspunktene om til datoer som kan sammenlignes.
+        // Converts the selected times into comparable date values.
         const start = new Date(startTime);
         const end = new Date(endTime);
 
-        // Kontrollerer at tidspunktene er gyldige.
+        // Validates the selected date and time values.
         if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) {
             setValidationError('Du må oppgi gyldige tidspunkter.');
             return;
         }
 
-        // Starttidspunktet kan ikke være i fortiden.
+        // The start time cannot be in the past.
         if (start < new Date()) {
             setValidationError('Starttidspunktet kan ikke være i fortiden.');
             return;
         }
 
-        // Sluttidspunktet må være etter starttidspunktet.
+        // The end time must be after the start time.
         if (end <= start) {
             setValidationError('Sluttidspunktet må være etter starttidspunktet.');
             return;
         }
 
-        // Kontrollerer at beskrivelsen ikke er tom.
+        // Checks that the description is not empty.
         if (!description.trim()) {
             setValidationError('Du må skrive inn en beskrivelse.');
             return;
@@ -151,7 +151,7 @@ const BookingForm = ({
             </Form.Group>
 
 
-            {/* Viser feilmelding dersom informasjonen er ugyldig. */}
+            {/* Displays an error when the form data is invalid. */}
             {validationError && (
                 <Alert variant="danger" className="fw-bold">
                     {validationError}
@@ -159,7 +159,7 @@ const BookingForm = ({
             )}
 
             <div className="booking-form-actions">
-                 {/* Deaktiverer knappen under lagring for å unngå dobbel innsending. */}
+                 {/* Disables the button while saving to prevent duplicate submissions. */}
                 <Button
                     type="submit"
                     variant="primary"

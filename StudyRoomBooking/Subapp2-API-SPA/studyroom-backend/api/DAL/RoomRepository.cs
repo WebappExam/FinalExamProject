@@ -12,7 +12,7 @@ public class RoomRepository : IRoomRepository
         _db = db;
     }
 
-    //Hent rom med Id, eller null hvis rommet ikke finnes
+    //Retrieves a room by ID or returns null if it does not exist
     public async Task<Room?> GetRoomById(int roomId)
 
     {
@@ -25,14 +25,14 @@ public class RoomRepository : IRoomRepository
         _db.Rooms.Add(room);
         await _db.SaveChangesAsync();
     }
-    //Lagrer endringer i et eksisterende rom
+    //Saves changes to an existing room
     public async Task Update(Room room)
     {
         _db.Rooms.Update(room);
         await _db.SaveChangesAsync();
     }
 
-//Sletter rom bare hvis det ikke finnes noen bookinger for rommet
+//Deletes a room only if it has no bookings
 public async Task<bool> Delete(int roomId)
     {
         var room = await _db.Rooms
@@ -41,7 +41,7 @@ public async Task<bool> Delete(int roomId)
 
         if (room == null || room.Bookings.Any())
         {
-            // Rommet finnes, men har bookinger, så vi kan ikke slette det
+            // The room exists but has bookings, so deletion is not allowed
             return false;
         }
         _db.Rooms.Remove(room);

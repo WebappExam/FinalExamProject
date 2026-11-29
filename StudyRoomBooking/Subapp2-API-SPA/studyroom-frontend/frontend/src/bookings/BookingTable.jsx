@@ -1,12 +1,12 @@
 import { Table, Button } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
 
-// Viser alle bookinger i en tabell.
+// Displays bookings in a table.
 const BookingTable = ({ bookings, rooms = [], onBookingDeleted }) => {
   const navigate = useNavigate();
 
 
-  // Viser måned.dag.år og klokkeslett i 24-timersformat.
+  // Formats the date and time using a 24-hour clock.
   const formatDateTime = (value) => {
     const date = new Date(value);
 
@@ -38,7 +38,7 @@ const BookingTable = ({ bookings, rooms = [], onBookingDeleted }) => {
       </thead>
 
       <tbody>
-        {/* Lager en rad for hver booking. */}
+        {/* Renders one row per booking. */}
         {bookings.map(booking => (
           <tr key={booking.id}>
             <td>

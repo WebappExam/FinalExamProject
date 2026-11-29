@@ -1,12 +1,12 @@
 
 import { apiRequest } from '../services/api';
 
-// Henter bookinger med JWT-token.
+// Fetches bookings using JWT authentication.
 export async function fetchBookings() {
     return apiRequest('/api/bookings');
 }
 
-// Oppretter en booking for den innloggede brukeren.
+// Creates a booking for the authenticated user.
 export async function createBooking(booking) {
     return apiRequest('/api/bookings', {
         method: 'POST',
@@ -20,12 +20,12 @@ export async function createBooking(booking) {
     });
 }
 
-// Henter én booking med JWT-token.
+// Fetches a booking using JWT authentication.
 export async function fetchBookingById(bookingId) {
     return apiRequest(`/api/bookings/${bookingId}`);
 }
 
-// Oppdaterer en eksisterende booking med JWT-token.
+// Updates an existing booking using JWT authentication.
 export async function updateBooking(booking) {
     return apiRequest(`/api/bookings/${booking.Id}`, {
         method: 'PUT',
@@ -39,7 +39,7 @@ export async function updateBooking(booking) {
     });
 }
 
-// Sletter en booking med JWT-token.
+// Deletes a booking using JWT authentication.
 export async function deleteBooking(bookingId) {
     return apiRequest(`/api/bookings/${bookingId}`, {
         method: 'DELETE'

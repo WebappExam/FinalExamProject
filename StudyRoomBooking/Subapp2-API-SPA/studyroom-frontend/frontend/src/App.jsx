@@ -18,7 +18,7 @@ import NavMenu from './shared/NavMenu'
 import Footer from './shared/Footer'
 import './App.css'
 
-// Oppretter én felles klient for håndtering av API-data.
+// Creates a shared client for managing API data.
 const queryClient = new QueryClient();
 
 function App() {

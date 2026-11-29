@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Form, Button, Alert } from 'react-bootstrap';
 
-// Felles skjema for oppretting og redigering av lokasjoner.
+// Shared form for creating and editing locations.
 const LocationForm = ({
   onLocationChanged,
   onCancel,
@@ -15,7 +15,7 @@ const LocationForm = ({
 
   const isEditing = locationId !== undefined && locationId !== null;
 
-  // Kontrollerer navnet før lokasjonen sendes til foreldresiden.
+  // Validates the location name before passing it to the parent component.
   const handleSubmit = async (event) => {
     event.preventDefault();
     setValidationError('');
@@ -57,17 +57,17 @@ const LocationForm = ({
           maxLength={50}
           onInvalid={e => {
             if (e.target.validity.valueMissing) {
-              e.target.setCustomValidity('Vennligst skriv inn lokasjonsnavn.'); //Tilpasse nettlesers meldinger til norsk.
+              e.target.setCustomValidity('Vennligst skriv inn lokasjonsnavn.'); //Customizes browser validation messages in Norwegian.
             } else {
-              e.target.setCustomValidity('Lokasjonsnavn må ha mellom 2 og 50 tegn.'); //Tilpasse nettlesers meldinger til norsk.
+              e.target.setCustomValidity('Lokasjonsnavn må ha mellom 2 og 50 tegn.'); //Customizes browser validation messages in Norwegian.
             }
           }}
-          //Feilmelding blir nullstilt når bruker prøver igjen
+          //Clears the error message when the user retries
           onInput={e => e.target.setCustomValidity('')}
         />
       </Form.Group>
 
-      {/* Viser valideringsfeil eller feil fra foreldresiden. */}
+      {/* Displays validation errors or errors from the parent component. */}
       {(validationError || error) && (
         <Alert variant="danger" className="fw-bold">
           {validationError || error}

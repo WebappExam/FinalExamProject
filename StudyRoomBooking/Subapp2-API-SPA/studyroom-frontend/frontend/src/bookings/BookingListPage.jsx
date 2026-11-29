@@ -4,17 +4,17 @@ import * as BookingService from './BookingService';
 import * as RoomService from '../RoomService';
 import { useAuth } from '../auth/authState';
 
-// Viser oversikten over alle bookinger.
+// Displays the booking overview.
 const BookingListPage = () => {
     const { email } = useAuth();
 
-    // Henter bookingene fra databasen.
+    // Fetches bookings through the API.
     const { data: bookings = [], isLoading, error } = useQuery({
         queryKey: ['bookings', email],
         queryFn: BookingService.fetchBookings
     });
 
-    // Henter romdata til bookingoversikten.
+    // Fetches room data for the booking overview.
     const {
         data: rooms = [],
         isLoading: roomsLoading,
@@ -26,7 +26,7 @@ const BookingListPage = () => {
 
     const queryClient = useQueryClient();
 
-    // Oppdaterer bookinglisten etter vellykket sletting.
+    // Refreshes the booking list after successful deletion.
     const deleteMutation = useMutation({
         mutationFn: BookingService.deleteBooking,
         onSuccess: () => {
@@ -34,7 +34,7 @@ const BookingListPage = () => {
         }
     });
 
-    // Ber om bekreftelse før bookingen slettes.
+    // Requests confirmation before deleting a booking.
     const handleDelete = (bookingId) => {
         const confirmed = window.confirm(
             'Er du sikker på at du vil slette denne bookingen?'
@@ -61,7 +61,7 @@ const BookingListPage = () => {
                     {deleteMutation.error.message}
                 </p>
             )}
-            {/* Viser melding dersom det ikke finnes bookinger. */}
+            {/* Displays a message when no bookings are available. */}
             {bookings.length === 0 ? (
                 <p>Det finnes ingen bookinger ennå.</p>
             ) : (
