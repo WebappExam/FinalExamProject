@@ -40,19 +40,13 @@ public class RoomBookingsController(
     public async Task<ActionResult<RoomBookingDto>> CreateBooking(
         CreateBookingRequest request)
     {
-        if (string.IsNullOrWhiteSpace(request.OrganizerId) ||
-            !await db.Users.AnyAsync(user => user.Id == request.OrganizerId))
+        var organizerId = User.FindFirst(
+            System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+        if (string.IsNullOrWhiteSpace(organizerId) ||
+            !await db.Users.AnyAsync(user => user.Id == organizerId))
         {
-            return BadRequest(new ValidationProblemDetails(
-                new Dictionary<string, string[]>
-                {
-                    [nameof(request.OrganizerId)] =
-                        ["A valid OrganizerId is required."]
-                })
-            {
-                Status = StatusCodes.Status400BadRequest,
-                Title = "One or more validation errors occurred."
-            });
+            return Unauthorized();
         }
 
         var room = await roomRepository.GetRoomById(request.RoomId);
@@ -88,7 +82,7 @@ public class RoomBookingsController(
             Course = request.Course,
             Description = request.Description ?? string.Empty,
             RoomId = request.RoomId,
-            OrganizerId = request.OrganizerId
+            OrganizerId = organizerId
         };
 
         await bookingRepository.Create(booking);
