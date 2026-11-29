@@ -1,5 +1,4 @@
-﻿
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="nb">
 
 <head>
@@ -19,24 +18,15 @@
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark site-header">
             <div class="container-fluid">
 
-                <a class="navbar-brand site-header-brand"
-                   asp-area=""
-                   asp-controller="Home"
-                   asp-action="Index">
+                <a class="navbar-brand site-header-brand" asp-area="" asp-controller="Home" asp-action="Index">
 
-                    <img src="~/images/Logo_of_Oslo_Metropolitan_University.svg"
-                         alt="OsloMet" />
+                    <img src="~/images/Logo_of_Oslo_Metropolitan_University.svg" alt="OsloMet" />
 
                     <span>Study Room Booking</span>
                 </a>
 
-                <button class="navbar-toggler"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target=".navbar-collapse"
-                        aria-controls="navbarSupportedContent"
-                        aria-expanded="false"
-                        aria-label="Toggle navigation">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
 
                     <span class="navbar-toggler-icon"></span>
                 </button>
@@ -48,19 +38,13 @@
 
                         <!-- Available to everyone -->
                         <li class="nav-item">
-                            <a class="nav-link"
-                               asp-area=""
-                               asp-controller="Home"
-                               asp-action="Index">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">
                                 Hjem
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link"
-                               asp-area=""
-                               asp-controller="RoomLocation"
-                               asp-action="Index">
+                            <a class="nav-link" asp-area="" asp-controller="RoomLocation" asp-action="Index">
                                 Rom
                             </a>
                         </li>
@@ -69,11 +53,14 @@
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item">
-                                <a class="nav-link"
-                                   asp-area=""
-                                   asp-controller="RoomBooking"
-                                   asp-action="MyBookings">
+                                <a class="nav-link" asp-area="" asp-controller="RoomBooking" asp-action="MyBookings">
                                     Mine bookinger
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Favorites" asp-action="Index">
+                                    Mine favorittrom
                                 </a>
                             </li>
                         }
@@ -82,19 +69,13 @@
                         @if (User.IsInRole("Admin"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link"
-                                   asp-area=""
-                                   asp-controller="RoomBooking"
-                                   asp-action="Index">
+                                <a class="nav-link" asp-area="" asp-controller="RoomBooking" asp-action="Index">
                                     Alle bookinger
                                 </a>
                             </li>
 
                             <li class="nav-item">
-                                <a class="nav-link"
-                                   asp-area=""
-                                   asp-controller="RoomLocation"
-                                   asp-action="CreateLocation">
+                                <a class="nav-link" asp-area="" asp-controller="RoomLocation" asp-action="CreateLocation">
                                     Opprett lokasjon
                                 </a>
                             </li>
@@ -111,6 +92,20 @@
 
     <div class="container">
         <main role="main" class="pb-3">
+            @if (TempData["SuccessMessage"] is string successMessage)
+            {
+                <div class="alert alert-success mt-3" role="status">
+                    @successMessage
+                </div>
+            }
+
+            @if (TempData["ErrorMessage"] is string errorMessage)
+            {
+                <div class="alert alert-danger mt-3" role="alert">
+                    @errorMessage
+                </div>
+            }
+
             @RenderBody()
         </main>
     </div>
@@ -211,7 +206,8 @@
                     </li>
 
                     <li>
-                        <a href="https://login.microsoftonline.com/fec81f12-6286-4550-8911-f446fcdafa1f/saml2?SAMLRequest=fVLLjtMwFP2VyHs3ifNoY7WVylSISgNU08KCDXKc66klP4KvQ%2BHvSZNBlE1Xlo7P496ju0ZhTc93Q7y4F%2FgxAMbklzUO%2BfSxIUNw3AvUyJ2wgDxKftp9fOZskfE%2B%2BOilN%2BRO8lghECFE7R1JDvsN%2Bd6yOmtFUzdNUXaNbKuy6Io2g6phRbFaLps8Y7KqOlmQ5CsEHJUbMhqNcsQBDg6jcHGEMlbSPKcsO%2BcZL5a8Kr%2BRZD9uo52Ik%2BoSY488TY1%2F1W5htQwevYreGe1gIb1NFchVrnJGa7aqaVlVGV01o6kqy1rJTiiRq%2FS2IyPJ7u8iT97hYCGcIPzUEr68PP%2BLul6vVHR2jPNovIW4cH42UCK1vhsMLPpLP0Epzi%2BjQuKEdqDEYCLFniTHt6bfaddp9%2Fq45HYmIf9wPh%2Fp8fPpTLbrmzefSgvbu%2FnuJ1un96T1fBmfRvvD%2FuiNlr%2BT9z5YER%2Bn3xDdUTVReQzCoQYXx8qM8denACLChsQwAEm3c%2BT%2F97f9Aw%3D%3D&RelayState=https%3A%2F%2Fwww-admin.oslomet.no%2Fadmin%2Fview%2Fcontent%2F58148">
+                        <a
+                            href="https://login.microsoftonline.com/fec81f12-6286-4550-8911-f446fcdafa1f/saml2?SAMLRequest=fVLLjtMwFP2VyHs3ifNoY7WVylSISgNU08KCDXKc66klP4KvQ%2BHvSZNBlE1Xlo7P496ju0ZhTc93Q7y4F%2FgxAMbklzUO%2BfSxIUNw3AvUyJ2wgDxKftp9fOZskfE%2B%2BOilN%2BRO8lghECFE7R1JDvsN%2Bd6yOmtFUzdNUXaNbKuy6Io2g6phRbFaLps8Y7KqOlmQ5CsEHJUbMhqNcsQBDg6jcHGEMlbSPKcsO%2BcZL5a8Kr%2BRZD9uo52Ik%2BoSY488TY1%2F1W5htQwevYreGe1gIb1NFchVrnJGa7aqaVlVGV01o6kqy1rJTiiRq%2FS2IyPJ7u8iT97hYCGcIPzUEr68PP%2BLul6vVHR2jPNovIW4cH42UCK1vhsMLPpLP0Epzi%2BjQuKEdqDEYCLFniTHt6bfaddp9%2Fq45HYmIf9wPh%2Fp8fPpTLbrmzefSgvbu%2FnuJ1un96T1fBmfRvvD%2FuiNlr%2BT9z5YER%2Bn3xDdUTVReQzCoQYXx8qM8denACLChsQwAEm3c%2BT%2F97f9Aw%3D%3D&RelayState=https%3A%2F%2Fwww-admin.oslomet.no%2Fadmin%2Fview%2Fcontent%2F58148">
                             Admin
                         </a>
                     </li>
@@ -263,4 +259,5 @@
     @await RenderSectionAsync("Scripts", required: false)
 
 </body>
+
 </html>

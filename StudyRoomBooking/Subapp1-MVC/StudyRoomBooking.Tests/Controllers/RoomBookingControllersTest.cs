@@ -1,5 +1,4 @@
 using System.Security.Claims;
-using Castle.Core.Logging;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using NSubstitute;
@@ -57,6 +56,7 @@ public class RoomBookingControllerTests
     [Fact]
     public async Task Create_WhenRoomExists_ReturnsBookingForm()
     {
+        SetLoggedInUser("student-1");
         // Arrange
         var room = new Room
         {
@@ -76,8 +76,10 @@ public class RoomBookingControllerTests
 
         Assert.Equal(1, model.RoomId);
         Assert.Equal("C146", model.RoomName);
-        Assert.True(model.StartTime.HasValue);
-        Assert.Equal(model.StartTime.Value.AddHours(1), model.EndTime);
+        var startTime = model.StartTime 
+        ?? throw new InvalidOperationException("The booking form must contain a start time.");
+        Assert.Equal(startTime.AddHours(1), model.EndTime);
+
     }
 
     // POSITIVE 2
@@ -93,8 +95,6 @@ public class RoomBookingControllerTests
 
         var endTime = model.EndTime
         ?? throw new InvalidOperationException("Test setup requires an end time");
-
-        var numberOfParticipants = model.NumberOfParticipants;
 
         // Act
         var result = await _controller.Create(model);
@@ -114,7 +114,7 @@ public class RoomBookingControllerTests
                 booking.Description == model.Description &&
                 booking.OrganizerId == "student-1" &&
                 booking.NumberOfParticipants == model.NumberOfParticipants
-                
+
             ));
     }
 
@@ -285,6 +285,7 @@ public class RoomBookingControllerTests
     [Fact]
     public async Task Create_WhenRoomDoesNotExist_ReturnsNotFound()
     {
+        SetLoggedInUser("student-1");
         // Arrange
         var model = ArrangeValidBookingForm();
 
@@ -337,7 +338,7 @@ public class RoomBookingControllerTests
         var startTime = model.StartTime
         ?? throw new InvalidOperationException("Test setup requires a start time.");
 
-model.EndTime = startTime.AddHours(-1);
+        model.EndTime = startTime.AddHours(-1);
         // Act
         var result = await _controller.Create(model);
 
@@ -352,37 +353,37 @@ model.EndTime = startTime.AddHours(-1);
 
     // NEGATIVE 4
     [Fact]
-public async Task Create_WhenBookingOverlaps_ReturnsFormWithoutSaving()
-{
-    // Arrange
-    SetLoggedInUser("student-1");
-    var model = ArrangeValidBookingForm();
+    public async Task Create_WhenBookingOverlaps_ReturnsFormWithoutSaving()
+    {
+        // Arrange
+        SetLoggedInUser("student-1");
+        var model = ArrangeValidBookingForm();
 
-    var startTime = model.StartTime
-        ?? throw new InvalidOperationException("Test setup requires a start time.");
+        var startTime = model.StartTime
+            ?? throw new InvalidOperationException("Test setup requires a start time.");
 
-    var endTime = model.EndTime
-        ?? throw new InvalidOperationException("Test setup requires an end time.");
+        var endTime = model.EndTime
+            ?? throw new InvalidOperationException("Test setup requires an end time.");
 
-    _bookingRepository.HasOverlappingBookingsAsync(
-            model.RoomId, startTime, endTime, null)
-        .Returns(Task.FromResult(true));
+        _bookingRepository.HasOverlappingBookingsAsync(
+                model.RoomId, startTime, endTime, null)
+            .Returns(Task.FromResult(true));
 
-    // Act
-    var result = await _controller.Create(model);
+        // Act
+        var result = await _controller.Create(model);
 
-    // Assert
-    var view = Assert.IsType<ViewResult>(result);
-    Assert.Same(model, view.Model);
-    Assert.False(_controller.ModelState.IsValid);
+        // Assert
+        var view = Assert.IsType<ViewResult>(result);
+        Assert.Same(model, view.Model);
+        Assert.False(_controller.ModelState.IsValid);
 
-    await _bookingRepository.Received(1)
-        .HasOverlappingBookingsAsync(
-            model.RoomId, startTime, endTime, null);
+        await _bookingRepository.Received(1)
+            .HasOverlappingBookingsAsync(
+                model.RoomId, startTime, endTime, null);
 
-    await _bookingRepository.DidNotReceive()
-        .Create(Arg.Any<RoomBooking>());
-}
+        await _bookingRepository.DidNotReceive()
+            .Create(Arg.Any<RoomBooking>());
+    }
 
     // NEGATIVE 5
     [Fact]
@@ -396,8 +397,7 @@ public async Task Create_WhenBookingOverlaps_ReturnsFormWithoutSaving()
         var result = await _controller.Create(model);
 
         // Assert
-        var view = Assert.IsType<UnauthorizedResult>(result);
-
+        Assert.IsType<UnauthorizedResult>(result);
         await _bookingRepository.DidNotReceive()
             .Create(Arg.Any<RoomBooking>());
     }

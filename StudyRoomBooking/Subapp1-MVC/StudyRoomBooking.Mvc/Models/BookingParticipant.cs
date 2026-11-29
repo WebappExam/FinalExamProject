@@ -9,10 +9,9 @@ public class BookingParticipant
     public int RoomBookingId { get; set; }
     public RoomBooking RoomBooking { get; set; } = null!;
 
-    // Foreign key and navigation property for the participating user.
+
+// Connecting the participants to a booking
     public string UserId { get; set; } = string.Empty;
     public ApplicationUser User { get; set; } = null!;
 
-    // Number of participants associated with this booking entry.
-    public int BookingParticipants { get; set; }
 }

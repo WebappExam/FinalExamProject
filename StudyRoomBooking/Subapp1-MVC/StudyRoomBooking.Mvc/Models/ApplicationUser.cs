@@ -9,10 +9,10 @@ public class ApplicationUser : IdentityUser
     public string LastName { get; set; } = string.Empty;
     public string StudyProgram { get; set; } = string.Empty;
 
-    // Number of booking participants.
-    public int NumberOfParticipants { get; set; }
-
-    // Navigation properties for organized and joined bookings.
+    // Navigation property
     public ICollection<RoomBooking> OrganizedBookings { get; set; } = new List<RoomBooking>();
     public ICollection<BookingParticipant> JoinedBookings { get; set; } = new List<BookingParticipant>();
+
+    // Rooms that this user has marked as favorites.
+    public ICollection<FavoriteRoom> FavoriteRooms { get; set; } = new List<FavoriteRoom>();
 }

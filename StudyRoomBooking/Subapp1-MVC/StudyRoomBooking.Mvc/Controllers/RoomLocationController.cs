@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using StudyRoomBooking.Mvc.DAL;
 using StudyRoomBooking.Mvc.viewModel;
 using StudyRoomBooking.Mvc.Models;
+using System.Security.Claims;
 
 namespace StudyRoomBooking.Mvc.Controllers;
 
@@ -11,17 +12,20 @@ public class RoomLocationController : Controller
     private readonly ILocationRepository _locationRepository;
     private readonly IRoomRepository _roomRepository;
     private readonly IRoomBookingRepository _roomBookingRepository;
+    private readonly IFavoriteRoomRepository _favoriteRepository;
     private readonly ILogger<RoomLocationController> _logger;
 
     public RoomLocationController(
         ILocationRepository locationRepository,
         IRoomRepository roomRepository,
         IRoomBookingRepository roomBookingRepository,
+        IFavoriteRoomRepository favoriteRoomRepository,
         ILogger<RoomLocationController> logger)
     {
         _locationRepository = locationRepository;
         _roomRepository = roomRepository;
         _roomBookingRepository = roomBookingRepository;
+        _favoriteRepository = favoriteRoomRepository;
         _logger = logger;
     }
 
@@ -364,6 +368,33 @@ public class RoomLocationController : Controller
                     !occupiedRoomIds.Contains(room.RoomId));
             }
         }
+        var favoriteRoomIds = new HashSet<int>();
+
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        if (!string.IsNullOrEmpty(userId))
+        {
+            try
+            {
+                var ids = await _favoriteRepository
+                    .GetFavoriteRoomIdsAsync(userId);
+
+                favoriteRoomIds = ids.ToHashSet();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(
+                    ex,
+                    "Failed to retrieve favorite rooms for user {UserId}.",
+                    userId);
+
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Kunne ikke hente favorittstatus. Prøv å laste siden på nytt.");
+
+                Response.StatusCode = 500;
+            }
+        }
 
         var viewModel = new LocationViewModel
         {
@@ -376,6 +407,7 @@ public class RoomLocationController : Controller
             EndTime = endTime,
             OnlyAvailable = onlyAvailable,
             OccupiedRoomIds = occupiedRoomIds,
+            FavoriteRoomIds = favoriteRoomIds,
             Rooms = rooms
                 .OrderBy(room => room.RoomName)
                 .ToList()

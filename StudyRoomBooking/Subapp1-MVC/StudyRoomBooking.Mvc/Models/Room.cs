@@ -50,4 +50,7 @@ public class Room
 
     // Navigation property for bookings associated with the room.
     public ICollection<RoomBooking> Bookings { get; set; } = new List<RoomBooking>();
+
+    // Users who have marked this room as a favorite.
+    public ICollection<FavoriteRoom> FavoritedBy { get; set; } = new List<FavoriteRoom>();
 }

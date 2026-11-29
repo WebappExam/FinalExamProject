@@ -30,6 +30,13 @@ public class RoomBookingController : Controller
     [HttpGet]
     public async Task<IActionResult> Create(int roomId)
     {
+        var organizerId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        if (string.IsNullOrEmpty(organizerId))
+        {
+            return Unauthorized();
+        }
+
         if (roomId <= 0)
             return BadRequest("Please select a room before booking.");
 
@@ -62,6 +69,14 @@ public class RoomBookingController : Controller
     public async Task<IActionResult> Create(
         RoomBookingCreateViewModel viewModel)
     {
+
+        var organizerId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        if (string.IsNullOrEmpty(organizerId))
+        {
+            return Unauthorized();
+        }
+
         var room = await _roomRepository.GetRoomById(viewModel.RoomId);
 
         if (room == null)
@@ -87,7 +102,8 @@ public class RoomBookingController : Controller
         }
 
         if (!room.Capacity.HasValue ||
-            viewModel.NumberOfParticipants > room.Capacity.Value)
+            viewModel.NumberOfParticipants > room.Capacity.Value ||
+            viewModel.NumberOfParticipants <= 0)
         {
             ModelState.AddModelError(
                 nameof(viewModel.NumberOfParticipants),
@@ -121,13 +137,6 @@ public class RoomBookingController : Controller
 
             return View(viewModel);
         }
-
-        // Associate the booking with the authenticated user.
-        var organizerId =
-            User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-        if (string.IsNullOrEmpty(organizerId))
-            return Unauthorized();
 
         var booking = new RoomBooking
         {
@@ -163,6 +172,8 @@ public class RoomBookingController : Controller
 
             return View(viewModel);
         }
+
+
     }
 
     // GET: RoomBooking/MyBookings
@@ -286,8 +297,7 @@ public class RoomBookingController : Controller
     [HttpGet]
     public async Task<IActionResult> Details(int id)
     {
-        var booking =
-            await _roomBookingRepository.GetByIdAsync(id);
+        var booking = await _roomBookingRepository.GetByIdAsync(id);
 
         if (booking == null)
             return NotFound();
@@ -323,8 +333,7 @@ public class RoomBookingController : Controller
     [HttpGet]
     public async Task<IActionResult> Edit(int id)
     {
-        var booking =
-            await _roomBookingRepository.GetByIdAsync(id);
+        var booking = await _roomBookingRepository.GetByIdAsync(id);
 
         if (booking == null)
             return NotFound();
@@ -359,9 +368,7 @@ public class RoomBookingController : Controller
     // POST: RoomBooking/Edit/5
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(
-        int id,
-        RoomBookingEditViewModel viewModel)
+    public async Task<IActionResult> Edit(int id, RoomBookingEditViewModel viewModel)
     {
         if (id != viewModel.Id)
             return BadRequest();
@@ -393,7 +400,8 @@ public class RoomBookingController : Controller
         viewModel.RoomName = room.RoomName;
 
         if (!room.Capacity.HasValue ||
-            viewModel.NumberOfParticipants > room.Capacity.Value)
+            viewModel.NumberOfParticipants > room.Capacity.Value ||
+            viewModel.NumberOfParticipants <= 0)
         {
             ModelState.AddModelError(
                 nameof(viewModel.NumberOfParticipants),
