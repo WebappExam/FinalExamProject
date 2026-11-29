@@ -17,13 +17,8 @@ public class BookingParticipant
     public RoomBooking RoomBooking { get; set; } = null!;
 
 
-    //Connecting the users who are going to join the room
-
+// Connecting the participants to a booking
     public string UserId { get; set; } = string.Empty;
-
     public ApplicationUser User { get; set; } = null!;
 
-    //Tells us how many participants will use the room
-    //Does not go above the room capasity (e.g Can't be 6 students in a 5 capacity room)
-    public int BookingParticipants { get; set; }
 }

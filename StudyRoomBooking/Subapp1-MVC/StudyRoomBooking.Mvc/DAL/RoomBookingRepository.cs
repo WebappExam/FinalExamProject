@@ -19,7 +19,7 @@ public class RoomBookingRepository : IRoomBookingRepository
     }
 
     //Henter en booking basert på booking-Id
-    public async Task<RoomBooking?> GetRoomBookingAsync (int bookingId)
+    public async Task<RoomBooking?> GetRoomBookingAsync(int bookingId)
     {
         return await _db.RoomBooking.FindAsync(bookingId);
     }
@@ -41,9 +41,9 @@ public class RoomBookingRepository : IRoomBookingRepository
     .Where(booking => booking.OrganizerId == organizerId)
     .Include(booking => booking.Room)
     .OrderBy(booking => booking.StartTime)
-    .ToListAsync ();
+    .ToListAsync();
 
-}
+    }
     // Retrieve all bookings
     public async Task<List<RoomBooking>> GetAllAsync()
     {
@@ -111,7 +111,7 @@ public class RoomBookingRepository : IRoomBookingRepository
 
         .Where(booking =>
         booking.Room.LocationId == locationId &&
-        booking.StartTime <endTime &&
+        booking.StartTime < endTime &&
         booking.EndTime > startTime)
         .Select(booking => booking.RoomId)
         .Distinct()

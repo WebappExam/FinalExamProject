@@ -8,14 +8,14 @@ public interface IRoomBookingRepository
     Task Create(RoomBooking booking);
 
     //Henter en booking basert på ID
-    Task<RoomBooking?> GetRoomBookingAsync (int bookingId);
+    Task<RoomBooking?> GetRoomBookingAsync(int bookingId);
 
     //Sletter en booking fra databasen
     Task DeleteAsync(RoomBooking booking);
 
     //Tar imot brukerId og returnerer en samling bookinger
     Task<IEnumerable<RoomBooking>> GetByOrganizerIdAsync(string organizerId);
-     // Get all bookings
+    // Get all bookings
     Task<List<RoomBooking>> GetAllAsync();
 
     // Get a booking by ID
@@ -40,6 +40,7 @@ public interface IRoomBookingRepository
     Task<List<int>> GetOccupiedRoomIdAsync(
         int locationId,
         DateTime startTime,
-        DateTime endTime);
-    
+        DateTime endTime
+    );
+
 }

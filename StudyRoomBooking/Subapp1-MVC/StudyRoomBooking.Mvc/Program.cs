@@ -24,6 +24,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 // Registrer repositoryet som controlleren bruker.
 builder.Services.AddScoped<ILocationRepository, LocationRepository>();
 builder.Services.AddScoped<IRoomRepository, RoomRepository>(); //lagt til room repository
+builder.Services.AddScoped<IFavoriteRoomRepository, FavoriteRoomRepository>();
 
 builder.Services.AddStudyRoomIdentity();
 var app = builder.Build();
@@ -37,23 +38,6 @@ if (!app.Environment.IsDevelopment())
     app.UseExceptionHandler("/Home/Error");
 }
 
-// Legg inn eksempeldata med: dotnet run -- --seed
-
-/*
-DON'T DELETE THIS PART YET
-if (args.Contains("--seed"))
-{
-    using var scope = app.Services.CreateScope();
-
-    var db = scope.ServiceProvider
-        .GetRequiredService<ApplicationDbContext>();
-
-    await DbInitializer.SeedAsync(db);
-
-    Console.WriteLine("Eksempeldata er lagt inn.");
-    return;
-}
-*/
 
 if (app.Environment.IsDevelopment())
 {

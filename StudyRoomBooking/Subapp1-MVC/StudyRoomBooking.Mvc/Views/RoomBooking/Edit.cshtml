@@ -4,7 +4,7 @@
     ViewData["Title"] = "Rediger booking";
 }
 
- <div class="room-page">
+<div class="room-page">
     <h1 class="room-page-title">Rediger booking</h1>
 
     <p class="text-muted">
@@ -30,22 +30,19 @@
 
             <input asp-for="EndTime" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
 
-        <span asp-validation-for="EndTime" class="text-danger"></span>
+            <span asp-validation-for="EndTime" class="text-danger"></span>
         </div>
 
         <div class="mb-3">
             <label asp-for="NumberOfParticipants" class="form-label">
-               Antall deltakere
+                Antall deltakere
             </label>
 
-            <input asp-for="NumberOfParticipants"
-                   type="number"
-                   min="1"
-                   class="form-control" />
+            <input asp-for="NumberOfParticipants" type="number" min="1" class="form-control" />
 
-            <span asp-validation-for="NumberOfParticipants"
-                  class="text-danger"></span>
+            <span asp-validation-for="NumberOfParticipants" class="text-danger"></span>
         </div>
+        
         <div class="mb-3">
             <label asp-for="Course" class="form-label">Kursnavn (valgfritt)</label>
 
@@ -71,7 +68,7 @@
                 Avbryt
             </a>
         </div>
-</form>
+    </form>
 </div>
 
 @section Scripts {

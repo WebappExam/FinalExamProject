@@ -1,0 +1,91 @@
+@model List<StudyRoomBooking.Mvc.viewModel.FavoriteRoomViewModel>
+
+@{
+    ViewData["Title"] = "Mine favorittrom";
+
+    var returnUrl =
+        $"{Context.Request.PathBase}{Context.Request.Path}{Context.Request.QueryString}";
+}
+
+<div class="room-page">
+    <h1 class="room-page-title">Mine favorittrom</h1>
+
+    <a asp-area=""
+       asp-controller="RoomLocation"
+       asp-action="Index"
+       class="btn btn-outline-dark mb-3">
+        Finn flere rom
+    </a>
+
+    @if (ViewData["FavoritesError"] is string errorMessage)
+    {
+        <div class="alert alert-danger" role="alert">
+            @errorMessage
+        </div>
+    }
+    else if (Model.Count == 0)
+    {
+        <p>
+            Du har ingen favorittrom ennå.
+            Åpne romlisten og velg «Legg til favoritt».
+        </p>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var room in Model)
+            {
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 location-card">
+                        <div class="card-body">
+                            <h2 class="h5">@room.RoomName</h2>
+
+                            <p>Kapasitet: @room.Capacity personer</p>
+                            <p>Bygg: @room.Building</p>
+                            <p>Romtype: @room.RoomType</p>
+
+                            <div class="location-actions">
+                                <a asp-area=""
+                                   asp-controller="RoomBooking"
+                                   asp-action="Create"
+                                   asp-route-roomId="@room.RoomId"
+                                   class="btn room-search-button">
+                                    Book rom
+                                </a>
+
+                                <a asp-area=""
+                                   asp-controller="RoomLocation"
+                                   asp-action="Rooms"
+                                   asp-route-locationId="@room.LocationId"
+                                   asp-route-building="@room.Building"
+                                   class="btn btn-outline-dark">
+                                    Se romlisten
+                                </a>
+
+                                <form asp-area=""
+                                      asp-controller="Favorites"
+                                      asp-action="Remove"
+                                      method="post"
+                                      class="d-inline">
+
+                                    <input type="hidden"
+                                           name="roomId"
+                                           value="@room.RoomId" />
+
+                                    <input type="hidden"
+                                           name="returnUrl"
+                                           value="@returnUrl" />
+
+                                    <button type="submit"
+                                            class="btn btn-outline-danger">
+                                        Fjern favoritt
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
