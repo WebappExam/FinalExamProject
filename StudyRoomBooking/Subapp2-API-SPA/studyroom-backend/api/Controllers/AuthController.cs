@@ -73,10 +73,6 @@ public class AuthController(
             });
         }
 
-        logger.LogInformation(
-            "Registered new user {UserId}",
-            user.Id);
-
         return Ok(new
         {
             message = "Registration successful."
@@ -140,10 +136,6 @@ public class AuthController(
 
         var tokenString =
             new JwtSecurityTokenHandler().WriteToken(token);
-
-        logger.LogInformation(
-            "User {UserId} logged in",
-            user.Id);
 
         return Ok(new
         {

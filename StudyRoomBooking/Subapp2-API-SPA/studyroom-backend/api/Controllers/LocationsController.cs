@@ -10,8 +10,7 @@ namespace StudyRoomBooking.Mvc.Controllers;
 [ApiController]
 [Route("api/locations")]
 public class LocationsController(
-    ILocationRepository locationRepository,
-    ILogger<LocationsController> logger) : ControllerBase
+    ILocationRepository locationRepository) : ControllerBase
 {
     [HttpGet]
     [AllowAnonymous]
@@ -72,7 +71,6 @@ public class LocationsController(
 
         var location = new Location { Name = name };
         await locationRepository.CreateAsync(location);
-        logger.LogInformation("Created location {LocationId}", location.LocationId);
 
         return CreatedAtAction(
             nameof(GetLocation),
@@ -103,7 +101,6 @@ public class LocationsController(
 
         location.Name = name;
         await locationRepository.UpdateAsync(location);
-        logger.LogInformation("Updated location {LocationId}", locationId);
 
         return NoContent();
     }
@@ -127,7 +124,6 @@ public class LocationsController(
                 statusCode: StatusCodes.Status409Conflict);
         }
 
-        logger.LogInformation("Deleted location {LocationId}", locationId);
         return NoContent();
     }
 

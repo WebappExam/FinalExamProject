@@ -11,8 +11,7 @@ namespace StudyRoomBooking.Mvc.Controllers;
 [Route("api/rooms")]
 public class RoomsController(
     ILocationRepository locationRepository,
-    IRoomRepository roomRepository,
-    ILogger<RoomsController> logger) : ControllerBase
+    IRoomRepository roomRepository) : ControllerBase
 {
    [AllowAnonymous]
 [HttpGet("{roomId:int}")]
@@ -58,7 +57,6 @@ public async Task<ActionResult<RoomDto>> GetRoom(int roomId)
         };
 
         await roomRepository.Create(room);
-        logger.LogInformation("Created room {RoomId}", room.RoomId);
 
         return CreatedAtAction(
             nameof(GetRoom),
@@ -100,7 +98,6 @@ public async Task<ActionResult<RoomDto>> GetRoom(int roomId)
         room.Available = request.Available;
 
         await roomRepository.Update(room);
-        logger.LogInformation("Updated room {RoomId}", roomId);
 
         return NoContent();
     }
@@ -125,7 +122,6 @@ public async Task<ActionResult<RoomDto>> GetRoom(int roomId)
                 statusCode: StatusCodes.Status409Conflict);
         }
 
-        logger.LogInformation("Deleted room {RoomId}", roomId);
         return NoContent();
     }
 
