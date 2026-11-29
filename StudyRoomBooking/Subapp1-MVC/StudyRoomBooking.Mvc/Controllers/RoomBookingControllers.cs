@@ -69,7 +69,7 @@ public class RoomBookingController : Controller
     public async Task<IActionResult> Create(
         RoomBookingCreateViewModel viewModel)
     {
-
+        // Associate the booking with the authenticated user.
         var organizerId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
         if (string.IsNullOrEmpty(organizerId))
