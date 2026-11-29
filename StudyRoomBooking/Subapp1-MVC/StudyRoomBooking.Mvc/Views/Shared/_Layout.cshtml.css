@@ -1,7 +1,9 @@
 ﻿/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
 for details on configuring this project to bundle and minify static web assets. */
 
-/*--- header start ---*/
+
+/* Styles the application header and navigation. */
+
 .site-header {
   background-color: #181818;
   padding: 1rem 1.25rem;
@@ -56,7 +58,9 @@ for details on configuring this project to bundle and minify static web assets. 
   outline-offset: 4px;
 }
 
-/*--- footer start ---*/
+
+/* Defines the layout and appearance of the footer. */
+
 .bottom-footer {
   background-color: rgb(255, 213, 0);
   display: flex;
@@ -66,20 +70,23 @@ for details on configuring this project to bundle and minify static web assets. 
   font-size: 0.875rem;
 }
 
-/*footer ul (unordered list) decorations turned off*/
+/* Removes default list markers and spacing from footer lists. */
+
 .bottom-footer ul {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-/*flex-container class modificatrions*/
+/* Arranges footer sections horizontally on larger screens. */
+
 .flex-container {
   display: flex;
   flex-direction: row;
   justify-content: center;
 }
 
+/* Stacks footer sections vertically on smaller screens. */
 @media (max-width: 892px) {
   .flex-container {
     flex-direction: column;
@@ -102,7 +109,7 @@ for details on configuring this project to bundle and minify static web assets. 
   color: white;
 }
 
-/*nyhetsbrev-cotainer*/
+/* Centers the newsletter section and adjusts spacing between elements. */
 .nyhetsbrev-container {
   display: flex;
   flex-wrap: wrap;
@@ -111,6 +118,7 @@ for details on configuring this project to bundle and minify static web assets. 
   gap:1.5rem;
   padding: 0.75rem;
 }
+
 
 @media (max-width: 904px) {
   .nyhetsbrev-container {
@@ -138,7 +146,7 @@ for details on configuring this project to bundle and minify static web assets. 
 
 }
 
-/*nyhetsbrev-button class*/
+/* Styles the newsletter subscription button. */
 .nyhetsbrev-button {
   background-color: rgb(0, 0, 0);
   color: white;
@@ -152,7 +160,7 @@ for details on configuring this project to bundle and minify static web assets. 
   color: white;
 }
 
-/*nyhetsbrev class*/
+/* Controls spacing within the newsletter text section. */
 .nyhetsbrev {
   padding: 0;
   margin: 0;
@@ -170,7 +178,7 @@ for details on configuring this project to bundle and minify static web assets. 
   margin: 0;
 }
 
-/*top-footer-border class*/
+/* Adds a horizontal divider between footer sections. */
 .top-footer-border {
   flex-grow: 1;
   align-items: center;
@@ -178,7 +186,7 @@ for details on configuring this project to bundle and minify static web assets. 
   border-bottom: 1px solid black;
 }
 
-/*about class*/
+/* Defines spacing and sizing for the footer information section. */
 .about {
   flex-grow: 1;
   flex-basis: 100%;
@@ -197,7 +205,7 @@ for details on configuring this project to bundle and minify static web assets. 
   font-size: 1.1rem;
 }
 
-/*contact class*/
+/* Defines the layout of the related links section. */
 .related-links {
   flex-grow: 1;
   flex-basis: 100%;
@@ -210,7 +218,7 @@ for details on configuring this project to bundle and minify static web assets. 
   line-height: 1.5em;
 }
 
-/*socials class*/
+/* Defines spacing for social media links in the footer. */
 .socials {
   flex-grow: 1;
   flex-basis: 100%;
@@ -219,13 +227,13 @@ for details on configuring this project to bundle and minify static web assets. 
   line-height: 2em;
 }
 
-/*socials class ikoner*/
+/* Keeps social media icons consistent in size and alignment. */
 .socials img {
   width: 2em;
-  /* samme størrelse alle ikoner */
+  /* Ensures all icons have the same height. */
   height: 2em;
   margin-right: 0.5em;
-  /* Space mellom link og ikoner */
+  /* Aligns icons with the surrounding link text. */
   vertical-align: middle;
 }
 
