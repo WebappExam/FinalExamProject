@@ -1,11 +1,6 @@
-
-import {
-  createContext,
-  useContext,
-  useState
-} from 'react';
-
-const AuthContext = createContext(null);
+﻿
+import { useState } from 'react';
+import { AuthContext } from './authState';
 
 const API_URL =
   import.meta.env.VITE_API_URL || 'https://localhost:7018';
@@ -92,8 +87,4 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  return useContext(AuthContext);
 }
