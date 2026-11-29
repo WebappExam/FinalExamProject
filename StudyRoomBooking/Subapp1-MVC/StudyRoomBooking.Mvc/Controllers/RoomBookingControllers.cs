@@ -330,6 +330,7 @@ public class RoomBookingController : Controller
     }
 
     // GET: RoomBooking/Edit/5
+    [Authorize(Roles = "Admin")]
     [HttpGet]
     public async Task<IActionResult> Edit(int id)
     {
@@ -366,6 +367,7 @@ public class RoomBookingController : Controller
     }
 
     // POST: RoomBooking/Edit/5
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, RoomBookingEditViewModel viewModel)

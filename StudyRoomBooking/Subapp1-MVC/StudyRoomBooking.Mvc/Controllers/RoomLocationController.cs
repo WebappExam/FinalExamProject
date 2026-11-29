@@ -570,15 +570,26 @@ public class RoomLocationController : Controller
     // GET: RoomLocation/DeleteLocation/5
     [Authorize(Roles = "Admin")]
     [HttpGet]
+    [Authorize(Roles = "Admin")]
+    [HttpGet]
     public async Task<IActionResult> DeleteLocation(int id)
     {
         var location =
             await _locationRepository.GetWithRoomsAsync(id);
 
         if (location == null)
+        {
             return NotFound();
+        }
 
-        return View(location);
+        var viewModel = new LocationDeleteViewModel
+        {
+            LocationId = location.LocationId,
+            Name = location.Name,
+            RoomCount = location.Rooms.Count
+        };
+
+        return View(viewModel);
     }
 
     // POST: RoomLocation/DeleteLocation/5
@@ -592,38 +603,45 @@ public class RoomLocationController : Controller
             await _locationRepository.GetWithRoomsAsync(id);
 
         if (location == null)
+        {
             return NotFound();
+        }
 
-        // Prevent deletion of locations that still contain rooms.
-        if (location.Rooms.Any())
+        var viewModel = new LocationDeleteViewModel
+        {
+            LocationId = location.LocationId,
+            Name = location.Name,
+            RoomCount = location.Rooms.Count
+        };
+
+        // Prevent deletion when the location contains rooms.
+        if (viewModel.RoomCount > 0)
         {
             ModelState.AddModelError(
                 string.Empty,
-                "Lokasjonen kan ikke slettes fordi den har rom.");
+                "The location cannot be deleted because it contains rooms.");
 
-            return View("DeleteLocation", location);
+            return View("DeleteLocation", viewModel);
         }
 
         try
         {
-            bool deleted =
-                await _locationRepository.DeleteAsync(id);
+            var deleted = await _locationRepository.DeleteAsync(id);
 
             if (!deleted)
             {
                 ModelState.AddModelError(
                     string.Empty,
-                    "Lokasjonen kunne ikke slettes. Kontroller at den ikke har rom.");
+                    "The location could not be deleted. Check that it contains no rooms.");
 
-                return View("DeleteLocation", location);
+                return View("DeleteLocation", viewModel);
             }
 
             _logger.LogInformation(
                 "Location {LocationId} deleted.",
                 id);
 
-            TempData["SuccessMessage"] =
-                "Lokasjonen ble slettet.";
+            TempData["SuccessMessage"] = "The location was deleted.";
 
             return RedirectToAction(nameof(Index));
         }
@@ -636,9 +654,9 @@ public class RoomLocationController : Controller
 
             ModelState.AddModelError(
                 string.Empty,
-                "En feil oppstod ved sletting.");
+                "An error occurred while deleting the location. Please try again.");
 
-            return View("DeleteLocation", location);
+            return View("DeleteLocation", viewModel);
         }
     }
 

@@ -26,11 +26,12 @@ else
             <thead>
                 <tr>
                     <th>Rom</th>
-                    <th>Bygg</th>
-                    <th>Kursnavn</th>
-                    <th>Starttid</th>
-                    <th>Sluttid</th>
-                    <th>Handling</th>
+                    <th>Building</th>
+                    <th>Course name</th>
+                    <th>Start time</th>
+                    <th>End rime</th>
+                    <th>Participants</th>
+                    <th>Option</th>
                 </tr>
             </thead>
 
@@ -44,16 +45,36 @@ else
                         <td>@booking.Course</td>
                         <td>@booking.StartTime.ToString("dd.MM.yyyy HH:mm")</td>
                         <td>@booking.EndTime.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>@booking.NumberOfParticipants</td>
                         <td>
-                            @* Confirm cancellation before submitting the form. *@
-                            <form asp-controller="RoomBooking" asp-action="Cancel" method="post">
-                                <input type="hidden" name="bookingId" value="@booking.BookingId" />
+                            <div class="d-flex flex-wrap gap-2">
+                                @* Open the booking details. *@
+                                <a asp-controller="RoomBooking" asp-action="Details" asp-route-id="@booking.BookingId"
+                                   class="btn btn-outline-dark btn-sm">
+                                    Se detaljer
+                                </a>
 
-                                <button type="submit" class="btn btn-outline-danger btn-sm"
-                                        onclick="return confirm('Er du sikker på at du vil kansellere bookingen?');">
-                                    Kanseller
-                                </button>
-                            </form>
+                                @* Open the booking edit form. *@
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <a asp-controller="RoomBooking" asp-action="Edit" asp-route-id="@booking.BookingId"
+                                       class="btn btn-outline-dark btn-sm">
+                                        Rediger
+                                    </a>
+                                }
+
+
+                                @* Confirm cancellation before submitting the form *@
+                                <form asp-controller="RoomBooking" asp-action="Cancel" method="post">
+
+                                    <input type="hidden" name="bookingId" value="@booking.BookingId" />
+
+                                    <button type="submit" class="btn btn-outline-danger btn-sm"
+                                            onclick="return confirm('Er du sikker på at du vil kansellere bookingen?');">
+                                        Kanseller
+                                    </button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 }
