@@ -34,12 +34,16 @@ await app.EnsureStudyRoomRolesAsync();
 // Display a generic error page outside the development environment.
 if (!app.Environment.IsDevelopment())
 {
+
     app.UseExceptionHandler("/Home/Error");
 }
 
 // Seed the database in the development environment.
 if (app.Environment.IsDevelopment())
 {
+     // Create or configure the local demo administrator
+    await app.EnsureStudyRoomAdminAsync();
+    
     using var scope = app.Services.CreateScope();
 
     var db = scope.ServiceProvider

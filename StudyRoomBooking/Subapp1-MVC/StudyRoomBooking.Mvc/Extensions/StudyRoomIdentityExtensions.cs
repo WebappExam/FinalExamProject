@@ -53,4 +53,67 @@ public static class StudyRoomIdentityExtensions
             }
         }
     }
+
+    public static async Task EnsureStudyRoomAdminAsync(this WebApplication app)
+    {
+        //Creating demonstration account only for local development
+        if (!app.Environment.IsDevelopment())
+        {
+            return;
+        }
+
+        var email = app.Configuration["DemoAdmin:Email"];
+        var password = app.Configuration["DemoAdmin:Password"];
+
+        if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
+        {
+            throw new InvalidOperationException("Configure DemoAdmin:Email and DemoAdmin:Password using user-secrets");
+        }
+        using var scope = app.Services.CreateScope();
+
+        var userManager = scope.ServiceProvider
+            .GetRequiredService<UserManager<ApplicationUser>>();
+
+        var user = await userManager.FindByEmailAsync(email);
+
+        // Create the account only if it does not already exist
+        if (user == null)
+        {
+            user = new ApplicationUser
+            {
+                UserName = email,
+                Email = email,
+                FirstName = "Demo",
+                LastName = "Administrator"
+            };
+
+            var createResult = await userManager.CreateAsync(user, password);
+
+            if (!createResult.Succeeded)
+            {
+                var errors = string.Join(
+                    "; ",
+                    createResult.Errors.Select(error => error.Description));
+
+                throw new InvalidOperationException(
+                    $"Could not create the demo administrator: {errors}");
+            }
+        }
+
+        // Add the role only if the account does not already have it
+        if (!await userManager.IsInRoleAsync(user, "Admin"))
+        {
+            var roleResult = await userManager.AddToRoleAsync(user, "Admin");
+
+            if (!roleResult.Succeeded)
+            {
+                var errors = string.Join(
+                    "; ",
+                    roleResult.Errors.Select(error => error.Description));
+
+                throw new InvalidOperationException(
+                    $"Could not assign the Admin role: {errors}");
+            }
+        }
+    }
 }
