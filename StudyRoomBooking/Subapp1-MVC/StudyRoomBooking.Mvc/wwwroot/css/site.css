@@ -1,8 +1,9 @@
+
 html {
   font-family: 'Segoe UI', Arial, sans-serif;
 }
 
-/* Felles bakgrunn og lettlest tekst på alle sider. */
+/* Defines the shared background and readable text styles across all pages. */
 body {
   margin: 0;
   background-color: #f5f5f3;
@@ -64,13 +65,13 @@ main:has(.home-hero) {
   padding-bottom: 0 !important;
 }
 
-/* La forsiden fylle bredden helt ut til høyrekanten. */
+/* Allows the home page to extend fully to the right edge. */
 .container:has(.home-hero) {
   max-width: none;
   padding-right: 0;
 }
 
-/* Viser tekst og bilde ved siden av hverandre. */
+/* Displays the introductory text and image side by side. */
 .home-hero {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -86,7 +87,7 @@ main:has(.home-hero) {
   padding-left: 2rem;
 }
 
-/* Stor overskrift som tilpasser seg skjermbredden. */
+/* Scales the main heading according to the viewport width. */
 .home-title {
   margin: 0 0 1.5rem;
   color: #181818;
@@ -104,7 +105,7 @@ main:has(.home-hero) {
   line-height: 1.7;
 }
 
-/* Gul hovedknapp med mørk tekst. */
+/* Styles the primary action button with a yellow background and dark text. */
 .home-search-button {
   background-color: #ffdc00;
   border: 1px solid #ffdc00;
@@ -134,7 +135,7 @@ main:has(.home-hero) {
   border-radius: 0;
 }
 
-/* Plasserer bildet under teksten på mindre skjermer. */
+/* Moves the image below the text on smaller screens. */
 @media (max-width: 767px) {
   .home-hero {
     grid-template-columns: 1fr;
@@ -154,7 +155,7 @@ main:has(.home-hero) {
   }
 }
 
-/* Gir oversikten luft og en tydelig overskrift. */
+/* Adds spacing and a clear heading to the room overview. */
 .room-page {
   padding: 1rem 0 3rem;
 }
@@ -166,7 +167,7 @@ main:has(.home-hero) {
   color: #181818;
 }
 
-/* Gul hovedknapp med mørk tekst. */
+/* Styles the room search button with yellow Bootstrap button colours. */
 .room-search-button {
   --bs-btn-color: #181818;
   --bs-btn-bg: #ffdc00;
@@ -187,7 +188,7 @@ main:has(.home-hero) {
   outline-offset: 3px;
 }
 
-/* Samler søkefeltene i et hvitt panel. */
+/* Groups the search fields inside a white panel. */
 .room-search-panel {
   background-color: #ffffff;
   border: 1px solid #e2e2de;
@@ -207,7 +208,7 @@ main:has(.home-hero) {
   border-radius: 8px;
 }
 
-/* Fordeler søkefeltene på to kolonner. */
+/* Arranges search fields in a two-column grid. */
 .room-search-fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -218,13 +219,14 @@ main:has(.home-hero) {
   grid-column: 1 / -1;
 }
 
-/* Viser feltene under hverandre på mobil. */
+/* Stacks search fields vertically on mobile screens. */
 @media (max-width: 767px) {
   .room-search-fields {
     grid-template-columns: 1fr;
   }
 }
-/* Hvite lokasjonskort og romkort med avrundede hjørner. */
+
+/* Styles location cards with white backgrounds and rounded corners. */
 .location-card {
   background-color: #ffffff;
   border: 1px solid #e2e2de;
@@ -240,7 +242,7 @@ main:has(.home-hero) {
   font-weight: 500;
 }
 
-/* Jevn avstand mellom handlingsknappene. */
+/* Maintains consistent spacing between action buttons. */
 .location-actions {
   display: flex;
   flex-wrap: wrap;
@@ -248,7 +250,7 @@ main:has(.home-hero) {
   margin-top: 1.5rem;
 }
 
-/* Samme høyde og avrunding på knappene. */
+/* Keeps action buttons consistent in height and corner radius. */
 .location-actions .btn {
   display: inline-flex;
   align-items: center;
@@ -259,7 +261,8 @@ main:has(.home-hero) {
   font-size: 0.9rem;
   font-weight: 500;
 }
-/* Gir bookingoversikten luft og tydelige kolonneoverskrifter. */
+
+/* Adds spacing and clear column headings to the booking overview. */
 .room-results-table {
   --bs-table-bg: #ffffff;
   --bs-table-striped-bg: #f7f7f4;
@@ -286,7 +289,7 @@ main:has(.home-hero) {
   padding: 0.5rem 1rem;
 }
 
-/* Hvitt panel rundt bookingskjemaet. */
+/* Places the booking form inside a white panel. */
 .booking-form {
   max-width: 760px;
   margin: 1.5rem 0 3rem;
@@ -308,7 +311,7 @@ main:has(.home-hero) {
   border-radius: 8px;
 }
 
-/* Like store knapper med avstand mellom. */
+/* Provides consistent button sizes and spacing within the booking form. */
 .booking-form-actions {
   display: flex;
   flex-wrap: wrap;
@@ -325,7 +328,7 @@ main:has(.home-hero) {
   font-weight: 600;
 }
 
-/* Samme skjemadesign for innlogging og registrering. */
+/* Applies consistent styling to login and registration forms. */
 #account,
 #registerForm
  .identity-recovery form{
@@ -344,7 +347,7 @@ main:has(.home-hero) {
   border-radius: 8px;
 }
 
-/* Gule innloggings- og registreringsknapper. */
+/* Styles login and registration buttons with a yellow background. */
 #login-submit,
 #registerSubmit,
 .identity-recovery .btn-primary
@@ -364,7 +367,8 @@ main:has(.home-hero) {
   border-radius: 6px;
   margin-bottom: 1rem;
 }
-/* Skjuler overskriften visuelt, men beholder den for skjermlesere. */
+
+/* Visually hides the heading while keeping it accessible to screen readers. */
 main h1:has(+ .row #account) {
   position: absolute;
   width: 1px;
@@ -374,7 +378,7 @@ main h1:has(+ .row #account) {
   white-space: nowrap;
 }
 
-/* Kompakte knapper for registrering og passordhjelp. */
+/* Styles compact links for registration and password recovery. */
 #account p > a {
   display: block;
   padding: 0.4rem 0.8rem;
