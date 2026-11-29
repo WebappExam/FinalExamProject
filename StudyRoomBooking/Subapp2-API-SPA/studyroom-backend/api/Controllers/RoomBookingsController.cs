@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using StudyRoomBooking.Mvc.DAL;
 using StudyRoomBooking.Mvc.DTOs;
 using StudyRoomBooking.Mvc.Models;
+using System.Security.Claims;
 namespace StudyRoomBooking.Mvc.Controllers;
 using Microsoft.AspNetCore.Authorization;
 
@@ -18,7 +19,13 @@ public class RoomBookingsController(
     [HttpGet]
     public async Task<ActionResult<List<RoomBookingDto>>> GetBookings()
     {
-        var bookings = await bookingRepository.GetAllAsync();
+        var organizerId = GetCurrentUserId();
+        if (organizerId is null)
+        {
+            return Unauthorized();
+        }
+
+        var bookings = await bookingRepository.GetByOrganizerIdAsync(organizerId);
         return Ok(bookings.Select(ToDto).ToList());
     }
 
@@ -26,9 +33,11 @@ public class RoomBookingsController(
     public async Task<ActionResult<RoomBookingDto>> GetBooking(int bookingId)
     {
         var booking = await bookingRepository.GetByIdAsync(bookingId);
-        if (booking is null)
+        if (booking is null || booking.OrganizerId != GetCurrentUserId())
         {
-            logger.LogWarning("Booking {BookingId} was not found", bookingId);
+            logger.LogWarning(
+                "Booking {BookingId} was not found for the current user",
+                bookingId);
             return Problem(
                 title: "Booking not found",
                 detail: $"Booking with ID {bookingId} does not exist.",
@@ -108,9 +117,11 @@ public class RoomBookingsController(
         CreateBookingRequest request)
     {
         var booking = await bookingRepository.GetByIdAsync(bookingId);
-        if (booking is null)
+        if (booking is null || booking.OrganizerId != GetCurrentUserId())
         {
-            logger.LogWarning("Booking update rejected because booking {BookingId} was not found", bookingId);
+            logger.LogWarning(
+                "Booking update rejected because booking {BookingId} was not found for the current user",
+                bookingId);
             return Problem(
                 title: "Booking not found",
                 detail: $"Booking with ID {bookingId} does not exist.",
@@ -164,6 +175,18 @@ public class RoomBookingsController(
     [HttpDelete("{bookingId:int}")]
     public async Task<IActionResult> DeleteBooking(int bookingId)
     {
+        var booking = await bookingRepository.GetByIdAsync(bookingId);
+        if (booking is null || booking.OrganizerId != GetCurrentUserId())
+        {
+            logger.LogWarning(
+                "Booking deletion rejected because booking {BookingId} was not found for the current user",
+                bookingId);
+            return Problem(
+                title: "Booking not found",
+                detail: $"Booking with ID {bookingId} does not exist.",
+                statusCode: StatusCodes.Status404NotFound);
+        }
+
         var deleted = await bookingRepository.DeleteAsync(bookingId);
         if (!deleted)
         {
@@ -186,4 +209,7 @@ public class RoomBookingsController(
         Description = booking.Description,
         RoomId = booking.RoomId
     };
+
+    private string? GetCurrentUserId() =>
+        User.FindFirstValue(ClaimTypes.NameIdentifier);
 }

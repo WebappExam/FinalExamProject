@@ -2,13 +2,15 @@ import BookingTable from './BookingTable';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import * as BookingService from './BookingService';
 import * as RoomService from '../RoomService';
+import { useAuth } from '../auth/authState';
 
 // Viser oversikten over alle bookinger.
 const BookingListPage = () => {
+    const { email } = useAuth();
 
     // Henter bookingene fra databasen.
     const { data: bookings = [], isLoading, error } = useQuery({
-        queryKey: ['bookings'],
+        queryKey: ['bookings', email],
         queryFn: BookingService.fetchBookings
     });
 
