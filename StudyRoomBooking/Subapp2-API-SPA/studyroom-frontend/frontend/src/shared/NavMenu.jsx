@@ -1,7 +1,7 @@
 
 import { Nav, Navbar } from 'react-bootstrap';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { useAuth } from '../auth/AuthContext';
+import { useAuth } from '../auth/authState';
 import osloMetLogo from '../assets/Logo_of_Oslo_Metropolitan_University.svg';
 
 const NavMenu = () => {

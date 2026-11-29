@@ -63,17 +63,29 @@ function App() {
             />
             <Route
               path="/bookings"
-              element={<BookingListPage />}
+              element={
+                <ProtectedRoute>
+                  <BookingListPage />
+                </ProtectedRoute>
+              }
             />
 
             <Route
               path="/bookingcreate"
-              element={<BookingCreatePage />}
+              element={
+                <ProtectedRoute>
+                  <BookingCreatePage />
+                </ProtectedRoute>
+                }
             />
 
             <Route
               path="/bookingupdate/:bookingId"
-              element={<BookingUpdatePage />}
+              element={
+              <ProtectedRoute>
+                 <BookingUpdatePage />
+              </ProtectedRoute>
+             }
             />
 
             <Route

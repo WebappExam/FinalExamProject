@@ -1,69 +1,47 @@
-const API_URL = import.meta.env.VITE_API_URL;
-const headers = {
-    'Content-Type': 'application/json',
-};
 
-// Kontrollerer svaret før JSON-dataene returneres.
-async function handleResponse(response) {
-    if (!response.ok) {
-        throw new Error(`Forespørselen feilet (status ${response.status}).`);
-    }
+import { apiRequest } from '../services/api';
 
-    return response.json();
-}
-
-// Henter alle bookinger fra API-et.
+// Henter bookinger med JWT-token.
 export async function fetchBookings() {
-    const response = await fetch(`${API_URL}/api/bookings`);
-    return handleResponse(response);
+    return apiRequest('/api/bookings');
 }
-// Oppretter en ny booking gjennom API-et.
+
+// Oppretter en booking for den innloggede brukeren.
 export async function createBooking(booking) {
-    const response = await fetch(`${API_URL}/api/bookings`, {
+    return apiRequest('/api/bookings', {
         method: 'POST',
-        headers,
         body: JSON.stringify({
             roomId: booking.RoomId,
-            organizerId: booking.OrganizerId,
             startTime: booking.StartTime,
             endTime: booking.EndTime,
             course: booking.Course,
             description: booking.Description
-        }),
+        })
     });
-
-    return handleResponse(response);
 }
-// Henter en bestemt booking fra API-et.
+
+// Henter én booking med JWT-token.
 export async function fetchBookingById(bookingId) {
-    const response = await fetch(`${API_URL}/api/bookings/${bookingId}`);
-    return handleResponse(response);
+    return apiRequest(`/api/bookings/${bookingId}`);
 }
 
-// Oppdaterer en eksisterende booking gjennom API-et.
+// Oppdaterer en eksisterende booking med JWT-token.
 export async function updateBooking(booking) {
-    const response = await fetch(`${API_URL}/api/bookings/${booking.Id}`, {
+    return apiRequest(`/api/bookings/${booking.Id}`, {
         method: 'PUT',
-        headers,
         body: JSON.stringify({
             roomId: booking.RoomId,
             startTime: booking.StartTime,
             endTime: booking.EndTime,
             course: booking.Course,
             description: booking.Description
-        }),
+        })
     });
-
-    return handleResponse(response);
 }
 
-// Sletter en eksisterende booking gjennom API-et.
+// Sletter en booking med JWT-token.
 export async function deleteBooking(bookingId) {
-    const response = await fetch(`${API_URL}/api/bookings/${bookingId}`, {
-        method: 'DELETE',
+    return apiRequest(`/api/bookings/${bookingId}`, {
+        method: 'DELETE'
     });
-
-    if (!response.ok) {
-        throw new Error(`Bookingen kunne ikke slettes (status ${response.status}).`);
-    }
 }
