@@ -2,16 +2,14 @@ using Microsoft.EntityFrameworkCore;
 using StudyRoomBooking.Mvc.DAL;
 using StudyRoomBooking.Mvc.Extensions;
 
-
 var builder = WebApplication.CreateBuilder(args);
-
 
 builder.Services.AddControllersWithViews();
 
-//Gjør booking repository tilgjengelig for controlleren
+// Register the booking repository for dependency injection.
 builder.Services.AddScoped<IRoomBookingRepository, RoomBookingRepository>();
 
-// Registrer databasekonteksten med SQLite.
+// Register the database context with SQLite.
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlite(
         builder.Configuration.GetConnectionString("DefaultConnection")
@@ -19,29 +17,25 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
             "Connection string 'DefaultConnection' mangler.")
     ));
 
-
-
-// Registrer repositoryet som controlleren bruker.
+// Register the location, room and favorite room repositories.
 builder.Services.AddScoped<ILocationRepository, LocationRepository>();
-builder.Services.AddScoped<IRoomRepository, RoomRepository>(); //lagt til room repository
+builder.Services.AddScoped<IRoomRepository, RoomRepository>();
 builder.Services.AddScoped<IFavoriteRoomRepository, FavoriteRoomRepository>();
 
 // Configure Identity services for authentication and role management.
 builder.Services.AddStudyRoomIdentity();
 
-// Build the application
+// Build the application.
 var app = builder.Build();
 
-// Initialize User and Admin roles
+// Initialize User and Admin roles.
 await app.EnsureStudyRoomRolesAsync();
-
 
 // Display a generic error page outside the development environment.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
 }
-
 
 // Seed the database in the development environment.
 if (app.Environment.IsDevelopment())

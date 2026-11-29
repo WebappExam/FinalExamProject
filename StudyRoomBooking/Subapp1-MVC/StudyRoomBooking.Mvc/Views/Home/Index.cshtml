@@ -4,8 +4,8 @@
 
 <div class="home-hero">
 
+@* Introduce the room booking service. *@
     <section class="home-intro">
-
         <h1 class="home-title">
             Et godt sted å tenke sammen.
         </h1>
@@ -15,6 +15,7 @@
             kapasitet og ledighet — alt på ett sted.
         </p>
 
+        @* Navigate to the location overview to find available rooms. *@
         <a asp-controller="RoomLocation"
            asp-action="Index"
            class="btn home-search-button">
@@ -22,11 +23,8 @@
         </a>
 
     </section>
-
     @* Foto: Benjamin A. Ward/OsloMet. Kilde: https://foto.oslomet.no/fotoweb/archives/5002-Utdanning-og-Studentliv/Folder%2052/Studentbilder%20OsloMet_BAW_16.jpg.info. *@
-
     <img src="~/images/Gruppe.jpg"
          alt="Grupperom med plass til samarbeid"
          class="home-image" />
-
 </div>
