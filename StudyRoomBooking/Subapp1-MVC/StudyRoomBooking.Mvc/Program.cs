@@ -41,9 +41,9 @@ if (!app.Environment.IsDevelopment())
 // Seed the database in the development environment.
 if (app.Environment.IsDevelopment())
 {
-     // Create or configure the local demo administrator
+    // Create or configure the local demo administrator
     await app.EnsureStudyRoomAdminAsync();
-    
+
     using var scope = app.Services.CreateScope();
 
     var db = scope.ServiceProvider

@@ -67,7 +67,7 @@ public static class StudyRoomIdentityExtensions
 
         if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
         {
-            throw new InvalidOperationException("Configure DemoAdmin:Email and DemoAdmin:Password using user-secrets");
+            throw new InvalidOperationException("Configure DemoAdmin:Email and DemoAdmin:Password must be configured");
         }
         using var scope = app.Services.CreateScope();
 
@@ -100,7 +100,30 @@ public static class StudyRoomIdentityExtensions
             }
         }
 
-        // Add the role only if the account does not already have it
+        // Optional local password reset. Disabled during normal startup
+        if (app.Configuration.GetValue<bool>("DemoAdmin:ResetPasswordOnStartup"))
+        {
+            var token = await userManager.GeneratePasswordResetTokenAsync(user);
+
+            var resetResult = await userManager.ResetPasswordAsync(
+                user,
+                token,
+                password);
+
+            if (!resetResult.Succeeded)
+            {
+                var errors = string.Join(
+                    "; ",
+                    resetResult.Errors.Select(error => error.Description));
+
+                throw new InvalidOperationException(
+                    $"Could not reset the demo administrator password: {errors}");
+            }
+        }
+
+
+
+        // Assigning the Admin role if it is missing
         if (!await userManager.IsInRoleAsync(user, "Admin"))
         {
             var roleResult = await userManager.AddToRoleAsync(user, "Admin");
