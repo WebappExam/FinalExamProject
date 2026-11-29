@@ -1,4 +1,3 @@
-
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -39,6 +38,7 @@ public class RoomBookingController : Controller
         if (room == null)
             return NotFound("The selected room does not exist.");
 
+        // Set a future start time to give the user time to complete the booking form.
         var now = DateTime.Now.AddMinutes(15);
 
         var startTime = new DateTime(
@@ -94,6 +94,7 @@ public class RoomBookingController : Controller
                 "Invalid room capacity or too many participants.");
         }
 
+        // Return the form only after the preceding validation checks have run.
         if (!ModelState.IsValid ||
             !viewModel.StartTime.HasValue ||
             !viewModel.EndTime.HasValue)
@@ -101,6 +102,7 @@ public class RoomBookingController : Controller
             return View(viewModel);
         }
 
+        // Check whether the room is already booked during the requested time period.
         bool hasOverlap =
             await _roomBookingRepository.HasOverlappingBookingsAsync(
                 viewModel.RoomId,
@@ -120,6 +122,7 @@ public class RoomBookingController : Controller
             return View(viewModel);
         }
 
+        // Associate the booking with the authenticated user.
         var organizerId =
             User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -175,6 +178,7 @@ public class RoomBookingController : Controller
         var bookings =
             await _roomBookingRepository.GetByOrganizerIdAsync(organizerId);
 
+        // Map booking entities to ViewModels containing the information needed by the view.
         var viewModels = bookings.Select(booking =>
             new RoomBookingListViewModel
             {
@@ -384,6 +388,7 @@ public class RoomBookingController : Controller
         if (room == null)
             return NotFound();
 
+        // Preserve the original room instead of trusting the submitted room ID.
         viewModel.RoomId = existingBooking.RoomId;
         viewModel.RoomName = room.RoomName;
 
@@ -412,6 +417,7 @@ public class RoomBookingController : Controller
                 "Sluttidspunkt må være etter starttidspunkt.");
         }
 
+        // Return the form after collecting the validation errors.
         if (!ModelState.IsValid ||
             !viewModel.StartTime.HasValue ||
             !viewModel.EndTime.HasValue)
@@ -419,6 +425,7 @@ public class RoomBookingController : Controller
             return View(viewModel);
         }
 
+        // Exclude the current booking to prevent it from conflicting with itself.
         bool hasOverlap =
             await _roomBookingRepository.HasOverlappingBookingsAsync(
                 existingBooking.RoomId,

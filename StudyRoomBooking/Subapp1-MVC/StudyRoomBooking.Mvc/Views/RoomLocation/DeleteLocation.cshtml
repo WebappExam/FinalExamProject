@@ -6,12 +6,11 @@
 
 <div class="room-page">
     <h1 class="room-page-title">Slett lokasjon</h1>
-
     <div class="booking-form">
+        @* Display model-level validation errors. *@
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
-        <div asp-validation-summary="ModelOnly"
-        class="text-danger mb-3"></div>
-
+        @* Display a warning if the location still contains rooms. *@
         @if (Model.Rooms.Any())
         {
             <div class="alert alert-danger">
@@ -21,6 +20,7 @@
         }
         else
         {
+            @* Ask the user to confirm the deletion. *@
             <p>
                 Er du sikker på at du vil slette
                 <strong>@Model.Name</strong>?
@@ -28,17 +28,17 @@
         }
 
         <div class="booking-form-actions">
-
+            @* Display the delete form only when the location has no rooms. *@
             @if (!Model.Rooms.Any())
             {
                 <form asp-action="DeleteLocation" asp-route-id="@Model.LocationId" method="post">
-
                     <button type="submit" class="btn btn-danger">
                         Ja, slett lokasjon
                     </button>
                 </form>
             }
 
+            @* Return to the location overview without deleting. *@
             <a asp-action="Index" class="btn btn-outline-dark">
                 Avbryt
             </a>

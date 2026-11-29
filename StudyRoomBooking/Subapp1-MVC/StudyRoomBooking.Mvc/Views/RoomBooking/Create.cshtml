@@ -3,12 +3,13 @@
 @{
     ViewData["Title"] = "Opprett rombooking";
 }
+
 <h1 class="room-page-title">Book rom: @Model.RoomName</h1>
 
 <form asp-controller="RoomBooking" asp-action="Create" method="post" novalidate class="booking-form">
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-    @*Identifiserer rom som skal bookes*@
+    @* Identifies the room to be booked. *@
     <input asp-for="RoomId" type="hidden" />
 
     <div class="mb-3">
@@ -25,7 +26,7 @@
         <span asp-validation-for="EndTime" class="text-danger"></span>
     </div>
 
-      <div class="mb-3">
+    <div class="mb-3">
         <label asp-for="NumberOfParticipants" class="form-label">
             Antall deltakere
         </label>
@@ -53,9 +54,8 @@
         <span asp-validation-for="Description" class="text-danger fw-bold"></span>
     </div>
 
-    @*Aktiveres når lagring av booking er klar*@
+    @* Booking submission and navigation actions. *@
     <div class="booking-form-actions">
-
         <button type="submit" class="btn room-search-button">
             Book rom
         </button>
@@ -68,6 +68,6 @@
 
 @section Scripts
 {
-    @* Aktiverer klientvalidering for feltene i bookingskjemaet. *@
+    @* Enable client-side validation for the booking form. *@
     <partial name="_ValidationScriptsPartial" />
 }

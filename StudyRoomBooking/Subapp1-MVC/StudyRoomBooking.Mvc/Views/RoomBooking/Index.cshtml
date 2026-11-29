@@ -5,19 +5,20 @@
 }
 
 <div class="container mt-4">
-  <h1 class="room-page-title">Bookingoversikt</h1>
+    <h1 class="room-page-title">Bookingoversikt</h1>
     <p class="text-muted">
         Oversikt over planlagte bookinger.
     </p>
 
- @*Viser bekreftelse etter sletting av booking *@
+    @* Display a confirmation message after successful booking deletion. *@
     @if (TempData["SuccessMessage"] is string message)
     {
         <div class="alert alert-success" role="alert">
             @message
         </div>
     }
-    @* Viser feilmelding dersom sletting av en booking mislykkes. *@
+
+    @* Display an error message if booking deletion fails. *@
     @if (TempData["ErrorMessage"] is string errorMessage)
     {
         <div class="alert alert-danger fw-bold" role="alert">
@@ -25,6 +26,7 @@
         </div>
     }
 
+    @* Display an informational message when no bookings exist. *@
     @if (!Model.Any())
     {
         <div class="alert alert-info">
@@ -34,6 +36,7 @@
     else
     {
         <div class="row g-3">
+            @* Display each booking as a separate card. *@
             @foreach (var booking in Model)
             {
                 <div class="col-md-6 col-lg-4">
@@ -57,9 +60,7 @@
                                 @booking.EndTime.ToString("dd MMM yyyy HH:mm")
                             </p>
 
-                            <a asp-controller="RoomBooking"
-                               asp-action="Details"
-                               asp-route-id="@booking.Id"
+                            <a asp-controller="RoomBooking" asp-action="Details" asp-route-id="@booking.Id"
                                class="btn room-search-button">
                                 Vis detaljer
                             </a>

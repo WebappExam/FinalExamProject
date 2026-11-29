@@ -1,4 +1,3 @@
-
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using StudyRoomBooking.Mvc.DAL;
@@ -143,6 +142,7 @@ public class RoomLocationController : Controller
             if (room == null)
                 return NotFound("Rommet finnes ikke.");
 
+            // Preserve the room's existing location and remove its validation entry.
             viewModel.LocationId = room.LocationId;
 
             ModelState.Remove(nameof(viewModel.LocationId));
@@ -230,6 +230,7 @@ public class RoomLocationController : Controller
             var deleted =
                 await _roomRepository.Delete(roomId);
 
+            // Return feedback when the repository rejects the deletion.
             if (!deleted)
             {
                 ModelState.AddModelError(
@@ -314,6 +315,7 @@ public class RoomLocationController : Controller
             }
         }
 
+        // Apply search filters to the rooms belonging to the selected location.
         var rooms = location.Rooms.AsEnumerable();
 
         if (!string.IsNullOrWhiteSpace(searchQuery))
@@ -341,6 +343,7 @@ public class RoomLocationController : Controller
 
         var occupiedRoomIds = new HashSet<int>();
 
+        // Check room occupancy only when a valid time interval is provided.
         if (startTime.HasValue &&
             endTime.HasValue &&
             startTime.Value < endTime.Value)
@@ -351,8 +354,10 @@ public class RoomLocationController : Controller
                     startTime.Value,
                     endTime.Value);
 
+            // Use a HashSet for efficient lookup of occupied room IDs.
             occupiedRoomIds = occupiedIds.ToHashSet();
 
+            // Exclude occupied rooms when the availability filter is enabled.
             if (onlyAvailable)
             {
                 rooms = rooms.Where(room =>
@@ -399,12 +404,14 @@ public class RoomLocationController : Controller
 
         var name = viewModel.Name.Trim();
 
+        // Validate the name length after removing leading and trailing whitespace.
         if (name.Length < 2)
         {
             ModelState.AddModelError(
                 nameof(viewModel.Name),
                 "Navnet kan ikke være mindre enn 2 tegn");
-                return View(viewModel);
+
+            return View(viewModel);
         }
 
         if (await _locationRepository.NameExistsAsync(name))
@@ -488,6 +495,7 @@ public class RoomLocationController : Controller
 
         var name = viewModel.Name.Trim();
 
+        // Exclude the current location from the duplicate name check.
         if (await _locationRepository.NameExistsAsync(name, id))
         {
             ModelState.AddModelError(
@@ -554,6 +562,7 @@ public class RoomLocationController : Controller
         if (location == null)
             return NotFound();
 
+        // Prevent deletion of locations that still contain rooms.
         if (location.Rooms.Any())
         {
             ModelState.AddModelError(
@@ -611,6 +620,7 @@ public class RoomLocationController : Controller
         if (location == null)
             return NotFound();
 
+        // Extract unique, non-empty building names and sort them alphabetically.
         var buildings = location.Rooms
             .Select(room => room.Building.Trim())
             .Where(building => building.Length > 0)
@@ -618,6 +628,7 @@ public class RoomLocationController : Controller
             .OrderBy(building => building)
             .ToList();
 
+        // Skip building selection when there is at most one building.
         if (buildings.Count <= 1)
         {
             return RedirectToAction(

@@ -2,12 +2,12 @@ using StudyRoomBooking.Mvc.Models;
 
 namespace StudyRoomBooking.Mvc.DAL.SeedData;
 
+// Define predefined room data for the Pilestredet location.
 public static class PilestredetRooms
 {
     public static Room[] GetRooms()
     {
-       
-        // Capacities and types are from OsloMet's room directory
+        // Room capacities and types are based on OsloMet's room directory.
         return new Room[]
         {
             // PP35
@@ -21,7 +21,6 @@ public static class PilestredetRooms
             new Room { RoomName = "U1034", Capacity = 17, Building = "PP35", RoomType = "Group study room", Available = "" },
             new Room { RoomName = "U1036", Capacity = 12, Building = "PP35", RoomType = "Group study room", Available = "" },
             new Room { RoomName = "U1042", Capacity = 8, Building = "PP35", RoomType = "Group study room", Available = "" },
-
 
             // P32
             new Room { RoomName = "N020.024", Capacity = 12, Building = "P32", RoomType = "Group study room", Available = "" },
@@ -53,8 +52,6 @@ public static class PilestredetRooms
             new Room { RoomName = "N040.117", Capacity = 10, Building = "P32", RoomType = "Group study room", Available = "" },
             new Room { RoomName = "N040.118", Capacity = 14, Building = "P32", RoomType = "Group study room", Available = "" },
             new Room { RoomName = "N040.119", Capacity = 14, Building = "P32", RoomType = "Group study room", Available = "" },
-
-
 
             // P35
             new Room { RoomName = "PE238", Capacity = 6, Building = "P35", RoomType = "Group study room", Available = "" },
@@ -90,7 +87,6 @@ public static class PilestredetRooms
             new Room { RoomName = "PI857", Capacity = 20, Building = "P35", RoomType = "Seminar room", Available = "" },
             new Room { RoomName = "PI861", Capacity = 16, Building = "P35", RoomType = "Seminar room", Available = "" },
 
-
             // P44
             new Room { RoomName = "V232", Capacity = 6, Building = "P44", RoomType = "Group study room", Available = "" },
             new Room { RoomName = "V233", Capacity = 6, Building = "P44", RoomType = "Group study room", Available = "" },
@@ -111,7 +107,6 @@ public static class PilestredetRooms
             new Room { RoomName = "S264", Capacity = 6, Building = "P48", RoomType = "Group study room", Available = "" },
             new Room { RoomName = "S265", Capacity = 6, Building = "P48", RoomType = "Group study room", Available = "" },
 
-
             // P50
             new Room { RoomName = "G121", Capacity = 7, Building = "P50", RoomType = "Group study room", Available = "" },
             new Room { RoomName = "G218", Capacity = 8, Building = "P50", RoomType = "Group study room", Available = "" },
@@ -127,7 +122,6 @@ public static class PilestredetRooms
             // P52
             new Room { RoomName = "B312", Capacity = 6, Building = "P52", RoomType = "Group study room", Available = "" },
             new Room { RoomName = "B314", Capacity = 6, Building = "P52", RoomType = "Group study room", Available = "" },
-
         };
     }
 }

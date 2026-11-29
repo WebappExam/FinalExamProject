@@ -1,24 +1,30 @@
+@* Use the shared application layout for Identity pages. *@
 @{
     Layout = "/Views/Shared/_Layout.cshtml";
 }
 
+@* Identify the current Identity page. *@
 @{
     var page = ViewContext.RouteData.Values["page"]?.ToString();
 }
 
-<div class="@(page == "/Account/ForgotPassword" || page == "/Account/ResendEmailConfirmation" ? "identity-recovery" : "")">
-@if (page == "/Account/ForgotPassword" ||
-     page == "/Account/ResendEmailConfirmation" ||
-     page == "/Account/Register")
-{
-    <a href="@Url.Page("/Account/Login", new { area = "Identity" })"
-       class="btn btn-outline-dark mb-3">
-        ← Tilbake til innlogging
-    </a>
-}
+<div
+    class="@(page == "/Account/ForgotPassword" || page == "/Account/ResendEmailConfirmation" ? "identity-recovery" : "")">
+    @* Display a return-to-login link on selected Identity pages. *@
+    @if (page == "/Account/ForgotPassword" ||
+        page == "/Account/ResendEmailConfirmation" ||
+        page == "/Account/Register")
+    {
+        <a href="@Url.Page("/Account/Login", new { area = "Identity" })" class="btn btn-outline-dark mb-3">
+            ← Tilbake til innlogging
+        </a>
+    }
+
+    @* Render the content of the current Identity page. *@
     @RenderBody()
 </div>
 
-@section Scripts {
+@section Scripts
+{
     @await RenderSectionAsync("Scripts", required: false)
 }

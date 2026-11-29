@@ -2,6 +2,7 @@ using StudyRoomBooking.Mvc.Models;
 
 namespace StudyRoomBooking.Mvc.DAL.SeedData;
 
+// Define predefined room data for the Holmlia location.
 public static class HolmliaRooms
 {
     public static Room[] GetRooms()
@@ -56,7 +57,7 @@ public static class HolmliaRooms
                 RoomType = "Group rom",
                 Available = ""
             },
-             new Room
+            new Room
             {
                 RoomName = "Deichman",
                 Capacity = 10,
@@ -64,7 +65,7 @@ public static class HolmliaRooms
                 RoomType = "Group rom",
                 Available = ""
             },
-             new Room
+            new Room
             {
                 RoomName = "Hvervenbukta",
                 Capacity = 10,
@@ -72,7 +73,7 @@ public static class HolmliaRooms
                 RoomType = "Conference room",
                 Available = ""
             },
-             new Room
+            new Room
             {
                 RoomName = "Torget",
                 Capacity = 25,
@@ -80,7 +81,7 @@ public static class HolmliaRooms
                 RoomType = "Conference room",
                 Available = ""
             },
-             new Room
+            new Room
             {
                 RoomName = "Kinosalen",
                 Capacity = 80,

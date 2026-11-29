@@ -2,22 +2,17 @@ using Microsoft.AspNetCore.Identity;
 
 namespace StudyRoomBooking.Mvc.Models;
 
-/*
-This class represents a student/user in the system
-*/
-
-
+// Represents an application user and extends ASP.NET Core Identity.
 public class ApplicationUser : IdentityUser
 {
     public string FirstName { get; set; } = string.Empty;
     public string LastName { get; set; } = string.Empty;
     public string StudyProgram { get; set; } = string.Empty;
 
-    //Amount of student booked in a room
+    // Number of booking participants.
     public int NumberOfParticipants { get; set; }
 
-    // Navigation property
-    
+    // Navigation properties for organized and joined bookings.
     public ICollection<RoomBooking> OrganizedBookings { get; set; } = new List<RoomBooking>();
     public ICollection<BookingParticipant> JoinedBookings { get; set; } = new List<BookingParticipant>();
 }

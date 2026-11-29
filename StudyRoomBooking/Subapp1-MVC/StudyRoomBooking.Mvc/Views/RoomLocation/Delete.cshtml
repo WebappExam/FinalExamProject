@@ -3,37 +3,38 @@
 @{
     ViewData["Title"] = "Slett rom";
 }
+
 <h1 class="room-page-title">Slett rom</h1>
 
 <div class="booking-form">
-<p>Er du sikker på at du vil slette rommet <strong>@Model.RoomName</strong>?</p>
-<div asp-validation-summary="All" class="text-danger"></div>
-<dl>
-    <dt>Romnavn:</dt>
-    <dd>@Model.RoomName</dd>
+    <p>Er du sikker på at du vil slette rommet <strong>@Model.RoomName</strong>?</p>
+    <div asp-validation-summary="All" class="text-danger"></div>
 
-    <dt>Bygg:</dt>
-    <dd>@Model.Building</dd>
+    @* Display room information before confirming deletion. *@
+    <dl>
+        <dt>Romnavn:</dt>
+        <dd>@Model.RoomName</dd>
 
-    <dt>Kapasitet:</dt>
-    <dd>@Model.Capacity</dd>
-</dl>
+        <dt>Bygg:</dt>
+        <dd>@Model.Building</dd>
 
-<form asp-controller="RoomLocation" asp-action="Delete" method="post">
+        <dt>Kapasitet:</dt>
+        <dd>@Model.Capacity</dd>
+    </dl>
 
-    @*Identifiserer rom som skal slettes*@
-    <input asp-for="RoomId" type="hidden" />
+    <form asp-controller="RoomLocation" asp-action="Delete" method="post">
+        @* Identifies the room to be deleted. *@
+        <input asp-for="RoomId" type="hidden" />
+        @* Room deletion and cancellation actions. *@
+        <div class="booking-form-actions">
+            <button type="submit" class="btn btn-danger">
+                Slett
+            </button>
 
-    <div class="booking-form-actions">
-
-        <button type="submit" class="btn btn-danger">
-            Slett
-        </button>
-
-        <a asp-controller="RoomLocation" asp-action="Rooms" asp-route-locationId="@Model.LocationId"
-           class="btn btn-outline-dark">
-            Avbryt
-        </a>
- </div>
-</form>
+            <a asp-controller="RoomLocation" asp-action="Rooms" asp-route-locationId="@Model.LocationId"
+               class="btn btn-outline-dark">
+                Avbryt
+            </a>
+        </div>
+    </form>
 </div>

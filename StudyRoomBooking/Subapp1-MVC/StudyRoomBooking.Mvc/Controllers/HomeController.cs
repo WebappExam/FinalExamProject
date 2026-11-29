@@ -15,11 +15,12 @@ public class HomeController : Controller
     {
         return View();
     }
-    // Viser en generell feilside uten å mellomlagre svaret.
+
+    // Display a general error page without caching the response.
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
-{
-    Response.StatusCode = 500;
-    return View();
-}
+    {
+        Response.StatusCode = 500;
+        return View();
+    }
 }

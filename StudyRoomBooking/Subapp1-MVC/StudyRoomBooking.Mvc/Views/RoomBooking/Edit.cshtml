@@ -4,7 +4,7 @@
     ViewData["Title"] = "Rediger booking";
 }
 
- <div class="room-page">
+<div class="room-page">
     <h1 class="room-page-title">Rediger booking</h1>
 
     <p class="text-muted">
@@ -12,7 +12,7 @@
     </p>
 
     <form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="booking-form">
-
+        @* Identifies the booking being edited. *@
         <input asp-for="Id" type="hidden" />
 
         <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
@@ -30,12 +30,12 @@
 
             <input asp-for="EndTime" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
 
-        <span asp-validation-for="EndTime" class="text-danger"></span>
+            <span asp-validation-for="EndTime" class="text-danger"></span>
         </div>
 
         <div class="mb-3">
             <label asp-for="NumberOfParticipants" class="form-label">
-               Antall deltakere
+                Antall deltakere
             </label>
 
             <input asp-for="NumberOfParticipants"
@@ -46,6 +46,7 @@
             <span asp-validation-for="NumberOfParticipants"
                   class="text-danger"></span>
         </div>
+
         <div class="mb-3">
             <label asp-for="Course" class="form-label">Kursnavn (valgfritt)</label>
 
@@ -62,6 +63,7 @@
             <span asp-validation-for="Description" class="text-danger fw-bold"></span>
         </div>
 
+        @* Booking update and cancellation actions. *@
         <div class="booking-form-actions">
             <button type="submit" class="btn room-search-button">
                 Lagre endringer
@@ -71,9 +73,11 @@
                 Avbryt
             </a>
         </div>
-</form>
+    </form>
 </div>
 
-@section Scripts {
+@section Scripts
+{
+    @* Enable client-side validation for the booking form. *@
     <partial name="_ValidationScriptsPartial" />
 }

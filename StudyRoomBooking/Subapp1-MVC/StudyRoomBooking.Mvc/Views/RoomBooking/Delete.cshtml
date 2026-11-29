@@ -7,14 +7,15 @@
 <div class="container mt-4">
     <div class="card shadow-sm border-danger">
         <div class="card-body p-4">
-
             <h2 class="text-danger">Slett booking</h2>
 
+            @* Warn the user that deletion cannot be undone. *@
             <div class="alert alert-warning mt-3">
                 Er du sikker på at du vil slette denne bookingen?
                 Denne handlingen kan ikke angres.
             </div>
 
+            @* Display booking details before confirming deletion. *@
             <dl class="row">
                 <dt class="col-sm-3">Kurs</dt>
                 <dd class="col-sm-9">@Model.Course</dd>
@@ -36,8 +37,8 @@
                 <dd class="col-sm-9">@Model.NumberOfParticipants</dd>
             </dl>
 
+            @* Booking deletion and cancellation actions. *@
             <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
-
                 <button type="submit" class="btn btn-danger">
                     Ja, slett booking
                 </button>
@@ -46,7 +47,6 @@
                     Avbryt
                 </a>
             </form>
-
         </div>
     </div>
 </div>
